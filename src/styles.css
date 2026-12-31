@@ -52,7 +52,7 @@ body {
 
 .intro-logo-wrap {
   position: relative;
-  z-index: 1; /* Behind the expanding circle */
+  z-index: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -64,13 +64,13 @@ body {
 
 .intro-circle {
   position: absolute;
-  z-index: 2; /* IN FRONT of the logo */
+  z-index: 2;
   width: 220vmax;
   height: 220vmax;
   border-radius: 50%;
   background: var(--brand-blue);
   transform: scale(0);
-  transition: transform 1.1s cubic-bezier(0.65, 0, 0.35, 1); /* ease-in-out */
+  transition: transform 1.1s cubic-bezier(0.65, 0, 0.35, 1);
   will-change: transform;
 }
 
@@ -108,7 +108,7 @@ body {
 }
 
 /* =========================================================
-   2. SHARED GEOMETRIC BACKGROUND DECOR (Circles, Lines, Small Shapes)
+   2. SHARED GEOMETRIC BACKGROUND DECOR (Behind Screenshots/Cards)
    ========================================================= */
 .hero-bg-decor,
 .section-bg-decor {
@@ -118,6 +118,7 @@ body {
   pointer-events: none;
 }
 
+/* Strictly behind carousel-stage (z-index: 15) and hero-header (z-index: 40) */
 .hero-bg-decor {
   z-index: 5;
 }
@@ -134,12 +135,24 @@ body {
 .bg-circle-outline {
   position: absolute;
   border-radius: 50%;
-  border: 1.5px solid rgba(255, 255, 255, 0.16);
+  border: 1.5px solid rgba(255, 255, 255, 0.18);
   will-change: transform;
-  transition: transform 0.25s ease-out;
+  transition: transform 0.14s ease-out;
 }
 
 .bg-circle-dashed {
+  border-style: dashed;
+}
+
+.bg-rect-outline {
+  position: absolute;
+  border-radius: 14px;
+  border: 1.5px solid rgba(255, 255, 255, 0.17);
+  will-change: transform;
+  transition: transform 0.14s ease-out;
+}
+
+.bg-rect-dashed {
   border-style: dashed;
 }
 
@@ -151,13 +164,13 @@ body {
   background: linear-gradient(
     90deg,
     transparent 0%,
-    rgba(255, 255, 255, 0.18) 25%,
-    rgba(255, 255, 255, 0.24) 50%,
-    rgba(255, 255, 255, 0.18) 75%,
+    rgba(255, 255, 255, 0.2) 25%,
+    rgba(255, 255, 255, 0.26) 50%,
+    rgba(255, 255, 255, 0.2) 75%,
     transparent 100%
   );
   will-change: transform;
-  transition: transform 0.25s ease-out;
+  transition: transform 0.14s ease-out;
 }
 
 .bg-line-vertical {
@@ -168,11 +181,11 @@ body {
   background: linear-gradient(
     180deg,
     transparent 0%,
-    rgba(255, 255, 255, 0.18) 50%,
+    rgba(255, 255, 255, 0.2) 50%,
     transparent 100%
   );
   will-change: transform;
-  transition: transform 0.25s ease-out;
+  transition: transform 0.14s ease-out;
 }
 
 .bg-plus {
@@ -180,14 +193,14 @@ body {
   width: 18px;
   height: 18px;
   will-change: transform;
-  transition: transform 0.25s ease-out;
+  transition: transform 0.14s ease-out;
 }
 
 .bg-plus::before,
 .bg-plus::after {
   content: '';
   position: absolute;
-  background: rgba(255, 255, 255, 0.34);
+  background: rgba(255, 255, 255, 0.38);
   border-radius: 2px;
 }
 
@@ -212,25 +225,32 @@ body {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: rgba(165, 243, 252, 0.55);
+  background: rgba(165, 243, 252, 0.6);
   will-change: transform;
-  transition: transform 0.25s ease-out;
+  transition: transform 0.14s ease-out;
 }
 
 .bg-mini-square {
   position: absolute;
   width: 16px;
   height: 16px;
-  border: 1.5px solid rgba(255, 255, 255, 0.32);
+  border: 1.5px solid rgba(255, 255, 255, 0.36);
   border-radius: 3px;
   will-change: transform;
-  transition: transform 0.25s ease-out;
+  transition: transform 0.14s ease-out;
 }
 
-/* Hero Decor Positions */
+/* Hero Outlined Circles, Rectangles, Lines & Small Shapes */
 .hero-ring-lg { width: 520px; height: 520px; top: -120px; left: -110px; }
 .hero-ring-md { width: 340px; height: 340px; bottom: -60px; right: -70px; }
 .hero-ring-sm { width: 150px; height: 150px; top: 24%; right: 12%; }
+.hero-ring-xs { width: 84px; height: 84px; bottom: 20%; left: 18%; }
+.hero-ring-center { width: 420px; height: 420px; top: 34%; left: 36%; }
+
+.hero-rect-1 { width: 210px; height: 125px; top: 18%; left: 10%; }
+.hero-rect-2 { width: 180px; height: 110px; bottom: 15%; right: 14%; }
+.hero-rect-3 { width: 130px; height: 85px; top: 52%; left: 72%; }
+
 .hero-line-1 { top: 28%; }
 .hero-line-2 { top: 74%; }
 .hero-line-3 { left: 22%; }
@@ -241,7 +261,8 @@ body {
 .hero-sq-1 { top: 62%; left: 26%; }
 
 /* Services (Light Theme) Decor */
-.light-decor .bg-circle-outline { border-color: rgba(0, 87, 255, 0.12); }
+.light-decor .bg-circle-outline { border-color: rgba(0, 87, 255, 0.13); }
+.light-decor .bg-rect-outline { border-color: rgba(0, 87, 255, 0.12); }
 .light-decor .bg-line-across {
   background: linear-gradient(90deg, transparent, rgba(0, 87, 255, 0.14), transparent);
 }
@@ -252,6 +273,8 @@ body {
 
 .services-ring-1 { width: 420px; height: 420px; top: -90px; right: -110px; }
 .services-ring-2 { width: 260px; height: 260px; bottom: -70px; left: -60px; }
+.services-ring-3 { width: 120px; height: 120px; top: 48%; left: 42%; }
+.services-rect-1 { width: 170px; height: 105px; top: 16%; left: 32%; }
 .services-line-1 { top: 22%; }
 .services-line-2 { top: 78%; }
 .services-plus-1 { top: 18%; left: 46%; }
@@ -260,6 +283,7 @@ body {
 
 /* Dark Globe Sections Decor */
 .dark-decor .bg-circle-outline { border-color: rgba(125, 211, 252, 0.14); }
+.dark-decor .bg-rect-outline { border-color: rgba(125, 211, 252, 0.14); }
 .dark-decor .bg-line-across {
   background: linear-gradient(90deg, transparent, rgba(125, 211, 252, 0.16), transparent);
 }
@@ -270,6 +294,7 @@ body {
 
 .dark-ring-1 { width: 480px; height: 480px; top: 8%; left: -140px; }
 .dark-ring-2 { width: 320px; height: 320px; bottom: 6%; right: -90px; }
+.dark-rect-1 { width: 200px; height: 120px; top: 44%; left: 8%; }
 .dark-line-1 { top: 38%; }
 .dark-line-2 { top: 68%; }
 .dark-plus-1 { top: 16%; right: 16%; }
@@ -372,6 +397,7 @@ body {
 
 .hero-mouse-glow {
   position: absolute;
+  z-index: 1;
   top: 15%;
   left: 50%;
   width: 640px;
@@ -442,10 +468,11 @@ body {
 .hero-ready .stagger-5 { transition-delay: 0.58s; }
 
 /* =========================================================
-   5. HERO CAROUSEL & REPOSITIONED "Techs" / "Achieved"
+   5. HERO CAROUSEL (Always IN FRONT of .hero-bg-decor)
    ========================================================= */
 .carousel-stage {
   position: relative;
+  z-index: 15; /* Keeps ALL screenshots & words in front of background outlines */
   width: min(1340px, 100%);
   height: clamp(320px, 46vw, 510px);
   margin: 1.6rem 0 1.2rem;
@@ -457,7 +484,7 @@ body {
 
 .hero-depth-word {
   position: absolute;
-  z-index: 20; /* In front of side cards (10), behind center focus card (30) */
+  z-index: 20;
   font-family: 'Space Grotesk', sans-serif;
   font-weight: 800;
   font-size: clamp(2.5rem, 6.4vw, 5.8rem);
@@ -469,13 +496,11 @@ body {
   will-change: transform;
 }
 
-/* "Techs" moved UP */
 .word-techs {
   top: 22%;
   left: clamp(2%, 6vw, 9%);
 }
 
-/* "Achieved" moved LOWER and OUTWARDS to the right */
 .word-achieved {
   top: 68%;
   right: clamp(-1%, 1vw, 2.5%);
@@ -501,7 +526,6 @@ body {
   will-change: transform, opacity;
 }
 
-/* Upcoming screenshot: LEFT and shifted UP */
 .slot-upcoming {
   z-index: 10;
   opacity: 0.74;
@@ -509,7 +533,6 @@ body {
   transform: translate3d(-66%, -18%, 0) scale(0.7);
 }
 
-/* In focus: CENTER above Techs & Achieved */
 .slot-focus {
   z-index: 30;
   opacity: 1;
@@ -517,7 +540,6 @@ body {
   transform: translate3d(0, 0, 0) scale(1);
 }
 
-/* Passed screenshot: RIGHT and shifted LOWER */
 .slot-passed {
   z-index: 10;
   opacity: 0.74;
@@ -822,7 +844,7 @@ body {
   height: 100vh;
   width: 100%;
   margin-bottom: -100vh;
-  z-index: 1;
+  z-index: 0;
   pointer-events: none;
   filter: blur(7px);
   opacity: 0.85;
@@ -830,7 +852,7 @@ body {
 
 .globe-sections-foreground {
   position: relative;
-  z-index: 2;
+  z-index: 3;
 }
 
 .section-center-head {
