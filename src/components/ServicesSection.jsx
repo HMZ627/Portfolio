@@ -83,41 +83,47 @@ export default function ServicesSection() {
       onMouseMove={handleMouseMove}
       onMouseLeave={() => setOffset({ x: 0, y: 0 })}
     >
-      {/* Subtle geometric circles, lines & smaller elements */}
       <div className="section-bg-decor light-decor" aria-hidden="true">
         <div
           className="bg-circle-outline services-ring-1"
-          style={{ transform: `translate3d(${offset.x * -24}px, ${offset.y * -18}px, 0)` }}
+          style={{ transform: `translate3d(${offset.x * -32}px, ${offset.y * -24}px, 0)` }}
         />
         <div
           className="bg-circle-outline bg-circle-dashed services-ring-2"
-          style={{ transform: `translate3d(${offset.x * 28}px, ${offset.y * 20}px, 0)` }}
+          style={{ transform: `translate3d(${offset.x * 36}px, ${offset.y * 26}px, 0)` }}
+        />
+        <div
+          className="bg-circle-outline services-ring-3"
+          style={{ transform: `translate3d(${offset.x * -44}px, ${offset.y * 30}px, 0)` }}
+        />
+        <div
+          className="bg-rect-outline services-rect-1"
+          style={{ transform: `rotate(14deg) translate3d(${offset.x * 40}px, ${offset.y * -28}px, 0)` }}
         />
         <div
           className="bg-line-across services-line-1"
-          style={{ transform: `rotate(-8deg) translate3d(${offset.x * 16}px, ${offset.y * 10}px, 0)` }}
+          style={{ transform: `rotate(-8deg) translate3d(${offset.x * 24}px, ${offset.y * 16}px, 0)` }}
         />
         <div
           className="bg-line-across services-line-2"
-          style={{ transform: `rotate(12deg) translate3d(${offset.x * -14}px, ${offset.y * -12}px, 0)` }}
+          style={{ transform: `rotate(12deg) translate3d(${offset.x * -22}px, ${offset.y * -18}px, 0)` }}
         />
         <span
           className="bg-plus services-plus-1"
-          style={{ transform: `translate3d(${offset.x * 36}px, ${offset.y * 26}px, 0)` }}
+          style={{ transform: `translate3d(${offset.x * 48}px, ${offset.y * 34}px, 0)` }}
         />
         <span
           className="bg-dot services-dot-1"
-          style={{ transform: `translate3d(${offset.x * -32}px, ${offset.y * 28}px, 0)` }}
+          style={{ transform: `translate3d(${offset.x * -42}px, ${offset.y * 36}px, 0)` }}
         />
         <span
           className="bg-mini-square services-sq-1"
-          style={{ transform: `rotate(18deg) translate3d(${offset.x * 26}px, ${offset.y * -24}px, 0)` }}
+          style={{ transform: `rotate(18deg) translate3d(${offset.x * 34}px, ${offset.y * -30}px, 0)` }}
         />
       </div>
 
       <div className="container section-content-layer">
         <div className="services-layout">
-          {/* Left Column: self.png Portrait Card */}
           <div className="services-profile-col">
             <span className="section-eyebrow">Who Builds It</span>
             <h2 className="section-heading">
@@ -151,7 +157,6 @@ export default function ServicesSection() {
             </div>
           </div>
 
-          {/* Right Column: Services Grid */}
           <div className="services-grid">
             {SERVICES.map((service, idx) => (
               <article
