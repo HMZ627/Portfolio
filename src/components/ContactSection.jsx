@@ -1,5 +1,32 @@
 import React, { useState } from 'react';
 
+function InstagramIcon() {
+  return (
+    <svg viewBox="0 0 24 24" className="contact-svg-icon" fill="none" stroke="url(#geminiStroke)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <rect x="3" y="3" width="18" height="18" rx="5" />
+      <circle cx="12" cy="12" r="4" />
+      <circle cx="17.5" cy="6.5" r="1" fill="url(#geminiStroke)" stroke="none" />
+    </svg>
+  );
+}
+
+function EmailIcon() {
+  return (
+    <svg viewBox="0 0 24 24" className="contact-svg-icon" fill="none" stroke="url(#geminiStroke)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <rect x="3" y="5" width="18" height="14" rx="2.5" />
+      <path d="M3 7.5l9 6 9-6" />
+    </svg>
+  );
+}
+
+function PhoneIcon() {
+  return (
+    <svg viewBox="0 0 24 24" className="contact-svg-icon" fill="none" stroke="url(#geminiStroke)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+    </svg>
+  );
+}
+
 export default function ContactSection() {
   const [copied, setCopied] = useState('');
 
@@ -11,9 +38,20 @@ export default function ContactSection() {
 
   return (
     <section id="contact" className="contact-section">
+      {/* Shared SVG gradient matching Gemini theme for the contact icons */}
+      <svg width="0" height="0" style={{ position: 'absolute' }} aria-hidden="true">
+        <defs>
+          <linearGradient id="geminiStroke" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="#4285f4" />
+            <stop offset="50%" stopColor="#9b72cb" />
+            <stop offset="100%" stopColor="#d96570" />
+          </linearGradient>
+        </defs>
+      </svg>
+
       <div className="container">
         <div className="section-center-head">
-          <span className="gemini-sparkle-pill">✦ Connect With HMZ-Softwares</span>
+          <span className="gemini-sparkle-pill">Connect With HMZ-Softwares</span>
           <h2 className="section-heading light">
             Let&apos;s Launch Your Next{' '}
             <span className="gemini-text-gradient">Digital Product</span>
@@ -33,12 +71,12 @@ export default function ContactSection() {
           >
             <div className="gemini-card-inner">
               <div className="gemini-card-top">
-                <span className="gemini-icon">✦</span>
+                <InstagramIcon />
                 <span className="gemini-tag">Instagram</span>
               </div>
               <h3>@hmz_softwares</h3>
               <p>Follow our latest software launches, UI previews, and project reels.</p>
-              <span className="gemini-action">Open Instagram →</span>
+              <span className="gemini-action">Open Instagram &rarr;</span>
             </div>
           </a>
 
@@ -46,21 +84,21 @@ export default function ContactSection() {
           <div className="gemini-card">
             <div className="gemini-card-inner">
               <div className="gemini-card-top">
-                <span className="gemini-icon">✦</span>
+                <EmailIcon />
                 <span className="gemini-tag">Email</span>
               </div>
               <h3>hmzaki9292@gmail.com</h3>
               <p>Send your project brief, feature scope, or quote request anytime.</p>
               <div className="gemini-action-row">
                 <a href="mailto:hmzaki9292@gmail.com" className="gemini-action">
-                  Send Email →
+                  Send Email &rarr;
                 </a>
                 <button
                   type="button"
                   className="gemini-copy-btn"
                   onClick={() => handleCopy('email', 'hmzaki9292@gmail.com')}
                 >
-                  {copied === 'email' ? 'Copied!' : 'Copy'}
+                  {copied === 'email' ? 'Copied' : 'Copy'}
                 </button>
               </div>
             </div>
@@ -70,21 +108,21 @@ export default function ContactSection() {
           <div className="gemini-card">
             <div className="gemini-card-inner">
               <div className="gemini-card-top">
-                <span className="gemini-icon">✦</span>
+                <PhoneIcon />
                 <span className="gemini-tag">Phone / WhatsApp</span>
               </div>
               <h3>+92 314-4012872</h3>
               <p>Direct line for rapid consultations, project updates, and 24/7 support.</p>
               <div className="gemini-action-row">
                 <a href="tel:+923144012872" className="gemini-action">
-                  Call Now →
+                  Call Now &rarr;
                 </a>
                 <button
                   type="button"
                   className="gemini-copy-btn"
                   onClick={() => handleCopy('phone', '+92 314-4012872')}
                 >
-                  {copied === 'phone' ? 'Copied!' : 'Copy'}
+                  {copied === 'phone' ? 'Copied' : 'Copy'}
                 </button>
               </div>
             </div>
@@ -92,7 +130,7 @@ export default function ContactSection() {
         </div>
 
         <footer className="site-footer">
-          <p>© {new Date().getFullYear()} HMZ-Softwares. All rights reserved.</p>
+          <p>&copy; {new Date().getFullYear()} HMZ-Softwares. All rights reserved.</p>
         </footer>
       </div>
     </section>
