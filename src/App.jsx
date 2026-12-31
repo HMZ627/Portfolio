@@ -34,7 +34,6 @@ export default function App() {
         <HeroSection heroReady={heroReady} />
         <ServicesSection />
 
-        {/* Second-last & Last sections share the blurred Three.js Globe + geometric decor */}
         <div
           ref={globeWrapperRef}
           className="globe-sections-wrapper"
@@ -43,35 +42,38 @@ export default function App() {
         >
           <GlobeBackground />
 
-          {/* Geometric background circles, lines & smaller elements for last 2 sections */}
           <div className="section-bg-decor dark-decor" aria-hidden="true">
             <div
               className="bg-circle-outline dark-ring-1"
-              style={{ transform: `translate3d(${globeOffset.x * -26}px, ${globeOffset.y * -18}px, 0)` }}
+              style={{ transform: `translate3d(${globeOffset.x * -36}px, ${globeOffset.y * -24}px, 0)` }}
             />
             <div
               className="bg-circle-outline bg-circle-dashed dark-ring-2"
-              style={{ transform: `translate3d(${globeOffset.x * 30}px, ${globeOffset.y * 22}px, 0)` }}
+              style={{ transform: `translate3d(${globeOffset.x * 40}px, ${globeOffset.y * 28}px, 0)` }}
+            />
+            <div
+              className="bg-rect-outline dark-rect-1"
+              style={{ transform: `rotate(-10deg) translate3d(${globeOffset.x * 44}px, ${globeOffset.y * -26}px, 0)` }}
             />
             <div
               className="bg-line-across dark-line-1"
-              style={{ transform: `rotate(-11deg) translate3d(${globeOffset.x * 18}px, ${globeOffset.y * 12}px, 0)` }}
+              style={{ transform: `rotate(-11deg) translate3d(${globeOffset.x * 24}px, ${globeOffset.y * 16}px, 0)` }}
             />
             <div
               className="bg-line-across dark-line-2"
-              style={{ transform: `rotate(8deg) translate3d(${globeOffset.x * -16}px, ${globeOffset.y * -10}px, 0)` }}
+              style={{ transform: `rotate(8deg) translate3d(${globeOffset.x * -22}px, ${globeOffset.y * -14}px, 0)` }}
             />
             <span
               className="bg-plus dark-plus-1"
-              style={{ transform: `translate3d(${globeOffset.x * 40}px, ${globeOffset.y * 28}px, 0)` }}
+              style={{ transform: `translate3d(${globeOffset.x * 48}px, ${globeOffset.y * 34}px, 0)` }}
             />
             <span
               className="bg-dot dark-dot-1"
-              style={{ transform: `translate3d(${globeOffset.x * -36}px, ${globeOffset.y * 30}px, 0)` }}
+              style={{ transform: `translate3d(${globeOffset.x * -44}px, ${globeOffset.y * 36}px, 0)` }}
             />
             <span
               className="bg-mini-square dark-sq-1"
-              style={{ transform: `rotate(20deg) translate3d(${globeOffset.x * 28}px, ${globeOffset.y * -24}px, 0)` }}
+              style={{ transform: `rotate(20deg) translate3d(${globeOffset.x * 36}px, ${globeOffset.y * -30}px, 0)` }}
             />
           </div>
 
