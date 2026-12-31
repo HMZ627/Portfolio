@@ -30,8 +30,8 @@ export default function HeroSection({ heroReady }) {
   useEffect(() => {
     let rafId;
     const update = () => {
-      mouseCurrent.current.x += (mouseTarget.current.x - mouseCurrent.current.x) * 0.08;
-      mouseCurrent.current.y += (mouseTarget.current.y - mouseCurrent.current.y) * 0.08;
+      mouseCurrent.current.x += (mouseTarget.current.x - mouseCurrent.current.x) * 0.11;
+      mouseCurrent.current.y += (mouseTarget.current.y - mouseCurrent.current.y) * 0.11;
 
       setMouseState({
         x: mouseCurrent.current.x,
@@ -77,77 +77,113 @@ export default function HeroSection({ heroReady }) {
       <div
         className="hero-mouse-glow"
         style={{
-          transform: `translate(${mouseState.x * 140}px, ${mouseState.y * 100}px)`,
+          transform: `translate(${mouseState.x * 180}px, ${mouseState.y * 130}px)`,
         }}
       />
 
-      {/* Mouse-tracked geometric background circles, lines & smaller elements */}
+      {/* Mouse-tracked geometric outlines strictly BEHIND screenshots (z-index: 5) */}
       <div className="hero-bg-decor" aria-hidden="true">
+        {/* Outlined Circles */}
         <div
           className="bg-circle-outline hero-ring-lg"
           style={{
-            transform: `translate3d(${mouseState.x * -28}px, ${mouseState.y * -20}px, 0)`,
+            transform: `translate3d(${mouseState.x * -68}px, ${mouseState.y * -48}px, 0)`,
           }}
         />
         <div
           className="bg-circle-outline bg-circle-dashed hero-ring-md"
           style={{
-            transform: `translate3d(${mouseState.x * 36}px, ${mouseState.y * 24}px, 0)`,
+            transform: `translate3d(${mouseState.x * 78}px, ${mouseState.y * 56}px, 0)`,
           }}
         />
         <div
           className="bg-circle-outline hero-ring-sm"
           style={{
-            transform: `translate3d(${mouseState.x * -45}px, ${mouseState.y * 30}px, 0)`,
+            transform: `translate3d(${mouseState.x * -96}px, ${mouseState.y * 64}px, 0)`,
           }}
         />
         <div
+          className="bg-circle-outline hero-ring-xs"
+          style={{
+            transform: `translate3d(${mouseState.x * 110}px, ${mouseState.y * -72}px, 0)`,
+          }}
+        />
+        <div
+          className="bg-circle-outline bg-circle-dashed hero-ring-center"
+          style={{
+            transform: `translate3d(${mouseState.x * -45}px, ${mouseState.y * 38}px, 0)`,
+          }}
+        />
+
+        {/* Outlined Rectangles */}
+        <div
+          className="bg-rect-outline hero-rect-1"
+          style={{
+            transform: `rotate(-12deg) translate3d(${mouseState.x * 86}px, ${mouseState.y * -52}px, 0)`,
+          }}
+        />
+        <div
+          className="bg-rect-outline hero-rect-2"
+          style={{
+            transform: `rotate(16deg) translate3d(${mouseState.x * -82}px, ${mouseState.y * 58}px, 0)`,
+          }}
+        />
+        <div
+          className="bg-rect-outline bg-rect-dashed hero-rect-3"
+          style={{
+            transform: `rotate(8deg) translate3d(${mouseState.x * 64}px, ${mouseState.y * 48}px, 0)`,
+          }}
+        />
+
+        {/* Crossing Lines */}
+        <div
           className="bg-line-across hero-line-1"
           style={{
-            transform: `rotate(-14deg) translate3d(${mouseState.x * 22}px, ${mouseState.y * 16}px, 0)`,
+            transform: `rotate(-14deg) translate3d(${mouseState.x * 54}px, ${mouseState.y * 38}px, 0)`,
           }}
         />
         <div
           className="bg-line-across hero-line-2"
           style={{
-            transform: `rotate(10deg) translate3d(${mouseState.x * -18}px, ${mouseState.y * -14}px, 0)`,
+            transform: `rotate(10deg) translate3d(${mouseState.x * -50}px, ${mouseState.y * -36}px, 0)`,
           }}
         />
         <div
           className="bg-line-vertical hero-line-3"
           style={{
-            transform: `translate3d(${mouseState.x * 30}px, ${mouseState.y * -10}px, 0)`,
+            transform: `translate3d(${mouseState.x * 74}px, ${mouseState.y * -24}px, 0)`,
           }}
         />
-        {/* Smaller floating geometric elements */}
+
+        {/* Smaller Floating Elements */}
         <span
           className="bg-plus hero-plus-1"
           style={{
-            transform: `translate3d(${mouseState.x * 52}px, ${mouseState.y * 36}px, 0)`,
+            transform: `translate3d(${mouseState.x * 115}px, ${mouseState.y * 82}px, 0)`,
           }}
         />
         <span
           className="bg-plus hero-plus-2"
           style={{
-            transform: `translate3d(${mouseState.x * -48}px, ${mouseState.y * -34}px, 0)`,
+            transform: `translate3d(${mouseState.x * -108}px, ${mouseState.y * -76}px, 0)`,
           }}
         />
         <span
           className="bg-dot hero-dot-1"
           style={{
-            transform: `translate3d(${mouseState.x * 64}px, ${mouseState.y * -42}px, 0)`,
+            transform: `translate3d(${mouseState.x * 135}px, ${mouseState.y * -88}px, 0)`,
           }}
         />
         <span
           className="bg-dot hero-dot-2"
           style={{
-            transform: `translate3d(${mouseState.x * -56}px, ${mouseState.y * 40}px, 0)`,
+            transform: `translate3d(${mouseState.x * -120}px, ${mouseState.y * 86}px, 0)`,
           }}
         />
         <span
           className="bg-mini-square hero-sq-1"
           style={{
-            transform: `rotate(24deg) translate3d(${mouseState.x * 42}px, ${mouseState.y * 30}px, 0)`,
+            transform: `rotate(24deg) translate3d(${mouseState.x * 98}px, ${mouseState.y * 72}px, 0)`,
           }}
         />
       </div>
@@ -166,13 +202,12 @@ export default function HeroSection({ heroReady }) {
         </p>
       </div>
 
-      {/* Carousel Stage */}
+      {/* Carousel Stage (z-index: 15, always above background outlines) */}
       <div
         className="carousel-stage stagger-item stagger-4"
         onMouseEnter={() => setIsPaused(true)}
         onMouseLeave={() => setIsPaused(false)}
       >
-        {/* "Techs": moved higher, in FRONT of upcoming (Left, z:10), BEHIND in-focus (Center, z:30) */}
         <div
           className="hero-depth-word word-techs"
           style={{
@@ -183,7 +218,6 @@ export default function HeroSection({ heroReady }) {
           Techs
         </div>
 
-        {/* "Achieved": moved lower & outwards right, in FRONT of passed (Right, z:10), BEHIND in-focus (Center, z:30) */}
         <div
           className="hero-depth-word word-achieved"
           style={{
@@ -194,7 +228,6 @@ export default function HeroSection({ heroReady }) {
           Achieved
         </div>
 
-        {/* Laptop Screenshot Cards */}
         <div className="carousel-track">
           {slides.map((project, idx) => {
             const role = getSlotRole(idx);
