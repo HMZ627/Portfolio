@@ -37,6 +37,42 @@ body {
 }
 
 /* =========================================================
+   SCROLL REVEAL: SLIDE + TILT-IN + FADE-IN (After Hero)
+   ========================================================= */
+.reveal-item {
+  opacity: 0;
+  transition:
+    opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform, opacity;
+}
+
+.reveal-up {
+  transform: perspective(1000px) translate3d(0, 48px, 0) rotateX(10deg) rotateZ(-1.5deg) scale(0.95);
+}
+
+.reveal-left {
+  transform: perspective(1000px) translate3d(-48px, 26px, 0) rotateY(10deg) rotateZ(-2deg) scale(0.95);
+}
+
+.reveal-right {
+  transform: perspective(1000px) translate3d(48px, 26px, 0) rotateY(-10deg) rotateZ(2deg) scale(0.95);
+}
+
+.reveal-item.is-revealed {
+  opacity: 1;
+  transform: perspective(1000px) translate3d(0, 0, 0) rotateX(0deg) rotateY(0deg) rotateZ(0deg) scale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-item {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* =========================================================
    1. INTRO OVERLAY (Logo z:1 -> Blue Circle z:2 IN FRONT)
    ========================================================= */
 .intro-overlay {
@@ -108,7 +144,7 @@ body {
 }
 
 /* =========================================================
-   2. SHARED GEOMETRIC BACKGROUND DECOR (Behind Screenshots/Cards)
+   2. SHARED GEOMETRIC BACKGROUND DECOR (Thicker Outlines)
    ========================================================= */
 .hero-bg-decor,
 .section-bg-decor {
@@ -118,7 +154,6 @@ body {
   pointer-events: none;
 }
 
-/* Strictly behind carousel-stage (z-index: 15) and hero-header (z-index: 40) */
 .hero-bg-decor {
   z-index: 5;
 }
@@ -135,7 +170,7 @@ body {
 .bg-circle-outline {
   position: absolute;
   border-radius: 50%;
-  border: 1.5px solid rgba(255, 255, 255, 0.18);
+  border: 2.5px solid rgba(255, 255, 255, 0.22);
   will-change: transform;
   transition: transform 0.14s ease-out;
 }
@@ -147,7 +182,7 @@ body {
 .bg-rect-outline {
   position: absolute;
   border-radius: 14px;
-  border: 1.5px solid rgba(255, 255, 255, 0.17);
+  border: 2.5px solid rgba(255, 255, 255, 0.2);
   will-change: transform;
   transition: transform 0.14s ease-out;
 }
@@ -160,13 +195,13 @@ body {
   position: absolute;
   left: -15%;
   width: 130%;
-  height: 1px;
+  height: 2px;
   background: linear-gradient(
     90deg,
     transparent 0%,
-    rgba(255, 255, 255, 0.2) 25%,
-    rgba(255, 255, 255, 0.26) 50%,
-    rgba(255, 255, 255, 0.2) 75%,
+    rgba(255, 255, 255, 0.22) 25%,
+    rgba(255, 255, 255, 0.3) 50%,
+    rgba(255, 255, 255, 0.22) 75%,
     transparent 100%
   );
   will-change: transform;
@@ -177,11 +212,11 @@ body {
   position: absolute;
   top: -10%;
   height: 120%;
-  width: 1px;
+  width: 2px;
   background: linear-gradient(
     180deg,
     transparent 0%,
-    rgba(255, 255, 255, 0.2) 50%,
+    rgba(255, 255, 255, 0.24) 50%,
     transparent 100%
   );
   will-change: transform;
@@ -190,8 +225,8 @@ body {
 
 .bg-plus {
   position: absolute;
-  width: 18px;
-  height: 18px;
+  width: 20px;
+  height: 20px;
   will-change: transform;
   transition: transform 0.14s ease-out;
 }
@@ -200,7 +235,7 @@ body {
 .bg-plus::after {
   content: '';
   position: absolute;
-  background: rgba(255, 255, 255, 0.38);
+  background: rgba(255, 255, 255, 0.42);
   border-radius: 2px;
 }
 
@@ -208,7 +243,7 @@ body {
   top: 50%;
   left: 0;
   width: 100%;
-  height: 1.5px;
+  height: 2.5px;
   transform: translateY(-50%);
 }
 
@@ -216,26 +251,26 @@ body {
   left: 50%;
   top: 0;
   height: 100%;
-  width: 1.5px;
+  width: 2.5px;
   transform: translateX(-50%);
 }
 
 .bg-dot {
   position: absolute;
-  width: 8px;
-  height: 8px;
+  width: 10px;
+  height: 10px;
   border-radius: 50%;
-  background: rgba(165, 243, 252, 0.6);
+  background: rgba(165, 243, 252, 0.65);
   will-change: transform;
   transition: transform 0.14s ease-out;
 }
 
 .bg-mini-square {
   position: absolute;
-  width: 16px;
-  height: 16px;
-  border: 1.5px solid rgba(255, 255, 255, 0.36);
-  border-radius: 3px;
+  width: 18px;
+  height: 18px;
+  border: 2.5px solid rgba(255, 255, 255, 0.4);
+  border-radius: 4px;
   will-change: transform;
   transition: transform 0.14s ease-out;
 }
@@ -261,15 +296,15 @@ body {
 .hero-sq-1 { top: 62%; left: 26%; }
 
 /* Services (Light Theme) Decor */
-.light-decor .bg-circle-outline { border-color: rgba(0, 87, 255, 0.13); }
-.light-decor .bg-rect-outline { border-color: rgba(0, 87, 255, 0.12); }
+.light-decor .bg-circle-outline { border-color: rgba(0, 87, 255, 0.17); }
+.light-decor .bg-rect-outline { border-color: rgba(0, 87, 255, 0.16); }
 .light-decor .bg-line-across {
-  background: linear-gradient(90deg, transparent, rgba(0, 87, 255, 0.14), transparent);
+  background: linear-gradient(90deg, transparent, rgba(0, 87, 255, 0.18), transparent);
 }
 .light-decor .bg-plus::before,
-.light-decor .bg-plus::after { background: rgba(0, 87, 255, 0.25); }
-.light-decor .bg-dot { background: rgba(0, 87, 255, 0.3); }
-.light-decor .bg-mini-square { border-color: rgba(0, 87, 255, 0.24); }
+.light-decor .bg-plus::after { background: rgba(0, 87, 255, 0.3); }
+.light-decor .bg-dot { background: rgba(0, 87, 255, 0.35); }
+.light-decor .bg-mini-square { border-color: rgba(0, 87, 255, 0.28); }
 
 .services-ring-1 { width: 420px; height: 420px; top: -90px; right: -110px; }
 .services-ring-2 { width: 260px; height: 260px; bottom: -70px; left: -60px; }
@@ -282,15 +317,15 @@ body {
 .services-sq-1 { top: 44%; right: 6%; }
 
 /* Dark Globe Sections Decor */
-.dark-decor .bg-circle-outline { border-color: rgba(125, 211, 252, 0.14); }
-.dark-decor .bg-rect-outline { border-color: rgba(125, 211, 252, 0.14); }
+.dark-decor .bg-circle-outline { border-color: rgba(125, 211, 252, 0.19); }
+.dark-decor .bg-rect-outline { border-color: rgba(125, 211, 252, 0.18); }
 .dark-decor .bg-line-across {
-  background: linear-gradient(90deg, transparent, rgba(125, 211, 252, 0.16), transparent);
+  background: linear-gradient(90deg, transparent, rgba(125, 211, 252, 0.22), transparent);
 }
 .dark-decor .bg-plus::before,
-.dark-decor .bg-plus::after { background: rgba(168, 199, 250, 0.32); }
-.dark-decor .bg-dot { background: rgba(155, 114, 203, 0.48); }
-.dark-decor .bg-mini-square { border-color: rgba(125, 211, 252, 0.26); }
+.dark-decor .bg-plus::after { background: rgba(168, 199, 250, 0.38); }
+.dark-decor .bg-dot { background: rgba(155, 114, 203, 0.54); }
+.dark-decor .bg-mini-square { border-color: rgba(125, 211, 252, 0.32); }
 
 .dark-ring-1 { width: 480px; height: 480px; top: 8%; left: -140px; }
 .dark-ring-2 { width: 320px; height: 320px; bottom: 6%; right: -90px; }
@@ -472,7 +507,7 @@ body {
    ========================================================= */
 .carousel-stage {
   position: relative;
-  z-index: 15; /* Keeps ALL screenshots & words in front of background outlines */
+  z-index: 15;
   width: min(1340px, 100%);
   height: clamp(320px, 46vw, 510px);
   margin: 1.6rem 0 1.2rem;
@@ -782,6 +817,7 @@ body {
 }
 
 .service-card {
+  height: 100%;
   background: #ffffff;
   border: 1px solid #e2e8f0;
   border-radius: 20px;
@@ -872,6 +908,7 @@ body {
 }
 
 .commitment-card {
+  height: 100%;
   background: rgba(15, 23, 42, 0.68);
   backdrop-filter: blur(16px);
   border: 1px solid rgba(125, 211, 252, 0.22);
@@ -946,6 +983,7 @@ body {
 
 .gemini-card {
   position: relative;
+  height: 100%;
   display: block;
   text-decoration: none;
   color: inherit;
