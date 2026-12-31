@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from 'react';
 
 export default function IntroOverlay({ onIntroComplete }) {
-  // Phases: 'fade-in' -> 'expanding' -> 'done'
   const [phase, setPhase] = useState('fade-in');
   const [logoError, setLogoError] = useState(false);
 
@@ -13,7 +12,7 @@ export default function IntroOverlay({ onIntroComplete }) {
     const completeTimer = setTimeout(() => {
       setPhase('done');
       onIntroComplete();
-    }, 2050);
+    }, 2080);
 
     return () => {
       clearTimeout(expandTimer);
@@ -28,11 +27,8 @@ export default function IntroOverlay({ onIntroComplete }) {
       className={`intro-overlay ${phase === 'expanding' ? 'is-expanding' : ''}`}
       aria-hidden="true"
     >
-      {/* Blue circle behind logo that expands ease-in-out across viewport */}
-      <div className={`intro-circle ${phase === 'expanding' ? 'expand' : ''}`} />
-
-      {/* Centered Logo fading in */}
-      <div className={`intro-logo-wrap ${phase === 'expanding' ? 'fade-out' : ''}`}>
+      {/* Centered Logo fading in (behind the expanding blue circle) */}
+      <div className="intro-logo-wrap">
         {!logoError ? (
           <img
             src="/logo.png"
@@ -57,6 +53,9 @@ export default function IntroOverlay({ onIntroComplete }) {
           </div>
         )}
       </div>
+
+      {/* Blue circle IN FRONT of logo that expands ease-in-out to cover screen */}
+      <div className={`intro-circle ${phase === 'expanding' ? 'expand' : ''}`} />
     </div>
   );
 }
