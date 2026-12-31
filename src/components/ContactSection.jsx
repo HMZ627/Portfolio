@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import ScrollReveal from './ScrollReveal';
 
 function InstagramIcon() {
   return (
@@ -38,7 +39,6 @@ export default function ContactSection() {
 
   return (
     <section id="contact" className="contact-section">
-      {/* Shared SVG gradient matching Gemini theme for the contact icons */}
       <svg width="0" height="0" style={{ position: 'absolute' }} aria-hidden="true">
         <defs>
           <linearGradient id="geminiStroke" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -50,88 +50,98 @@ export default function ContactSection() {
       </svg>
 
       <div className="container">
-        <div className="section-center-head">
-          <span className="gemini-sparkle-pill">Connect With HMZ-Softwares</span>
-          <h2 className="section-heading light">
-            Let&apos;s Launch Your Next{' '}
-            <span className="gemini-text-gradient">Digital Product</span>
-          </h2>
-          <p className="contact-subtitle">
-            Reach out directly via Instagram, Email, or Phone — available 24/7.
-          </p>
-        </div>
+        <ScrollReveal variant="up" delay={40}>
+          <div className="section-center-head">
+            <span className="gemini-sparkle-pill">Connect With HMZ-Softwares</span>
+            <h2 className="section-heading light">
+              Let&apos;s Launch Your Next{' '}
+              <span className="gemini-text-gradient">Digital Product</span>
+            </h2>
+            <p className="contact-subtitle">
+              Reach out directly via Instagram, Email, or Phone — available 24/7.
+            </p>
+          </div>
+        </ScrollReveal>
 
         <div className="gemini-cards-grid">
           {/* Instagram */}
-          <a
-            href="https://instagram.com/hmz_softwares"
-            target="_blank"
-            rel="noreferrer"
-            className="gemini-card"
-          >
-            <div className="gemini-card-inner">
-              <div className="gemini-card-top">
-                <InstagramIcon />
-                <span className="gemini-tag">Instagram</span>
+          <ScrollReveal variant="left" delay={100}>
+            <a
+              href="https://instagram.com/hmz_softwares"
+              target="_blank"
+              rel="noreferrer"
+              className="gemini-card"
+            >
+              <div className="gemini-card-inner">
+                <div className="gemini-card-top">
+                  <InstagramIcon />
+                  <span className="gemini-tag">Instagram</span>
+                </div>
+                <h3>@hmz_softwares</h3>
+                <p>Follow our latest software launches, UI previews, and project reels.</p>
+                <span className="gemini-action">Open Instagram &rarr;</span>
               </div>
-              <h3>@hmz_softwares</h3>
-              <p>Follow our latest software launches, UI previews, and project reels.</p>
-              <span className="gemini-action">Open Instagram &rarr;</span>
-            </div>
-          </a>
+            </a>
+          </ScrollReveal>
 
           {/* Email */}
-          <div className="gemini-card">
-            <div className="gemini-card-inner">
-              <div className="gemini-card-top">
-                <EmailIcon />
-                <span className="gemini-tag">Email</span>
-              </div>
-              <h3>hmzaki9292@gmail.com</h3>
-              <p>Send your project brief, feature scope, or quote request anytime.</p>
-              <div className="gemini-action-row">
-                <a href="mailto:hmzaki9292@gmail.com" className="gemini-action">
-                  Send Email &rarr;
-                </a>
-                <button
-                  type="button"
-                  className="gemini-copy-btn"
-                  onClick={() => handleCopy('email', 'hmzaki9292@gmail.com')}
-                >
-                  {copied === 'email' ? 'Copied' : 'Copy'}
-                </button>
+          <ScrollReveal variant="up" delay={210}>
+            <div className="gemini-card">
+              <div className="gemini-card-inner">
+                <div className="gemini-card-top">
+                  <EmailIcon />
+                  <span className="gemini-tag">Email</span>
+                </div>
+                <h3>hmzaki9292@gmail.com</h3>
+                <p>Send your project brief, feature scope, or quote request anytime.</p>
+                <div className="gemini-action-row">
+                  <a href="mailto:hmzaki9292@gmail.com" className="gemini-action">
+                    Send Email &rarr;
+                  </a>
+                  <button
+                    type="button"
+                    className="gemini-copy-btn"
+                    onClick={() => handleCopy('email', 'hmzaki9292@gmail.com')}
+                  >
+                    {copied === 'email' ? 'Copied' : 'Copy'}
+                  </button>
+                </div>
               </div>
             </div>
-          </div>
+          </ScrollReveal>
 
           {/* Phone */}
-          <div className="gemini-card">
-            <div className="gemini-card-inner">
-              <div className="gemini-card-top">
-                <PhoneIcon />
-                <span className="gemini-tag">Phone / WhatsApp</span>
-              </div>
-              <h3>+92 314-4012872</h3>
-              <p>Direct line for rapid consultations, project updates, and 24/7 support.</p>
-              <div className="gemini-action-row">
-                <a href="tel:+923144012872" className="gemini-action">
-                  Call Now &rarr;
-                </a>
-                <button
-                  type="button"
-                  className="gemini-copy-btn"
-                  onClick={() => handleCopy('phone', '+92 314-4012872')}
-                >
-                  {copied === 'phone' ? 'Copied' : 'Copy'}
-                </button>
+          <ScrollReveal variant="right" delay={320}>
+            <div className="gemini-card">
+              <div className="gemini-card-inner">
+                <div className="gemini-card-top">
+                  <PhoneIcon />
+                  <span className="gemini-tag">Phone / WhatsApp</span>
+                </div>
+                <h3>+92 314-4012872</h3>
+                <p>Direct line for rapid consultations, project updates, and 24/7 support.</p>
+                <div className="gemini-action-row">
+                  <a href="tel:+923144012872" className="gemini-action">
+                    Call Now &rarr;
+                  </a>
+                  <button
+                    type="button"
+                    className="gemini-copy-btn"
+                    onClick={() => handleCopy('phone', '+92 314-4012872')}
+                  >
+                    {copied === 'phone' ? 'Copied' : 'Copy'}
+                  </button>
+                </div>
               </div>
             </div>
-          </div>
+          </ScrollReveal>
         </div>
 
-        <footer className="site-footer">
-          <p>&copy; {new Date().getFullYear()} HMZ-Softwares. All rights reserved.</p>
-        </footer>
+        <ScrollReveal variant="up" delay={200}>
+          <footer className="site-footer">
+            <p>&copy; {new Date().getFullYear()} HMZ-Softwares. All rights reserved.</p>
+          </footer>
+        </ScrollReveal>
       </div>
     </section>
   );
