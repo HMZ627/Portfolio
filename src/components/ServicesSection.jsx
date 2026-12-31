@@ -1,39 +1,121 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 
 const SERVICES = [
   {
-    icon: '',
+    key: 'apps',
     title: 'Apps',
     desc: 'Fast, responsive cross-platform mobile and desktop applications engineered for smooth everyday performance.',
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+        <rect x="6" y="2.5" width="12" height="19" rx="2.5" />
+        <line x1="10" y1="18" x2="14" y2="18" />
+      </svg>
+    ),
   },
   {
-    icon: '',
+    key: 'static',
     title: 'Static websites',
     desc: 'Ultra-fast portfolios, landing pages, and business showcases optimized for SEO and instant global delivery.',
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+        <rect x="3" y="4" width="18" height="16" rx="2.5" />
+        <line x1="3" y1="9" x2="21" y2="9" />
+        <path d="M13 12.5l-2 3h3l-2 3" />
+      </svg>
+    ),
   },
   {
-    icon: '',
+    key: 'backend',
     title: 'Working backend websites',
     desc: 'Full-stack platforms with authentication, databases, admin dashboards, APIs, and scalable server logic.',
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+        <ellipse cx="12" cy="5.5" rx="8" ry="3" />
+        <path d="M4 5.5v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6" />
+        <path d="M4 11.5v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6" />
+      </svg>
+    ),
   },
   {
-    icon: '',
+    key: 'cards',
     title: 'Invitation cards',
     desc: 'Interactive digital invitation cards and bespoke event microsites with animations, maps, and RSVP flows.',
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+        <rect x="3" y="5" width="18" height="14" rx="2.5" />
+        <path d="M3 7.5l9 6 9-6" />
+      </svg>
+    ),
   },
   {
-    icon: '',
+    key: 'more',
     title: 'And more',
     desc: 'Custom automation tools, UI/UX redesigns, cloud deployments, API integrations, and tailored software.',
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+        <polyline points="16 18 22 12 16 6" />
+        <polyline points="8 6 2 12 8 18" />
+        <line x1="14" y1="4" x2="10" y2="20" />
+      </svg>
+    ),
   },
 ];
 
 export default function ServicesSection() {
   const [imgError, setImgError] = useState(false);
+  const [offset, setOffset] = useState({ x: 0, y: 0 });
+  const sectionRef = useRef(null);
+
+  const handleMouseMove = (e) => {
+    if (!sectionRef.current) return;
+    const rect = sectionRef.current.getBoundingClientRect();
+    setOffset({
+      x: ((e.clientX - rect.left) / rect.width - 0.5) * 2,
+      y: ((e.clientY - rect.top) / rect.height - 0.5) * 2,
+    });
+  };
 
   return (
-    <section id="services" className="services-section">
-      <div className="container">
+    <section
+      id="services"
+      ref={sectionRef}
+      className="services-section"
+      onMouseMove={handleMouseMove}
+      onMouseLeave={() => setOffset({ x: 0, y: 0 })}
+    >
+      {/* Subtle geometric circles, lines & smaller elements */}
+      <div className="section-bg-decor light-decor" aria-hidden="true">
+        <div
+          className="bg-circle-outline services-ring-1"
+          style={{ transform: `translate3d(${offset.x * -24}px, ${offset.y * -18}px, 0)` }}
+        />
+        <div
+          className="bg-circle-outline bg-circle-dashed services-ring-2"
+          style={{ transform: `translate3d(${offset.x * 28}px, ${offset.y * 20}px, 0)` }}
+        />
+        <div
+          className="bg-line-across services-line-1"
+          style={{ transform: `rotate(-8deg) translate3d(${offset.x * 16}px, ${offset.y * 10}px, 0)` }}
+        />
+        <div
+          className="bg-line-across services-line-2"
+          style={{ transform: `rotate(12deg) translate3d(${offset.x * -14}px, ${offset.y * -12}px, 0)` }}
+        />
+        <span
+          className="bg-plus services-plus-1"
+          style={{ transform: `translate3d(${offset.x * 36}px, ${offset.y * 26}px, 0)` }}
+        />
+        <span
+          className="bg-dot services-dot-1"
+          style={{ transform: `translate3d(${offset.x * -32}px, ${offset.y * 28}px, 0)` }}
+        />
+        <span
+          className="bg-mini-square services-sq-1"
+          style={{ transform: `rotate(18deg) translate3d(${offset.x * 26}px, ${offset.y * -24}px, 0)` }}
+        />
+      </div>
+
+      <div className="container section-content-layer">
         <div className="services-layout">
           {/* Left Column: self.png Portrait Card */}
           <div className="services-profile-col">
@@ -64,7 +146,7 @@ export default function ServicesSection() {
               </div>
               <div className="self-meta">
                 <h3>HMZ-Softwares</h3>
-                <p>Software & Full-Stack Development</p>
+                <p>Software &amp; Full-Stack Development</p>
               </div>
             </div>
           </div>
@@ -73,12 +155,14 @@ export default function ServicesSection() {
           <div className="services-grid">
             {SERVICES.map((service, idx) => (
               <article
-                key={service.title}
+                key={service.key}
                 className={`service-card ${
                   idx === SERVICES.length - 1 ? 'service-card-wide' : ''
                 }`}
               >
-                <div className="service-icon">{service.icon}</div>
+                <div className="service-icon-box" aria-hidden="true">
+                  {service.icon}
+                </div>
                 <h3>{service.title}</h3>
                 <p>{service.desc}</p>
               </article>
