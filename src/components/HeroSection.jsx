@@ -4,7 +4,6 @@ import { getProjectScreenshots } from '../utils/loadScreenshots';
 export default function HeroSection({ heroReady }) {
   const rawProjects = useMemo(() => getProjectScreenshots(), []);
 
-  // Ensure at least 4 virtual slots so wrap-around happens off-stage invisibly
   const slides = useMemo(() => {
     if (rawProjects.length >= 4) return rawProjects;
     if (rawProjects.length === 0) return [];
@@ -20,7 +19,6 @@ export default function HeroSection({ heroReady }) {
   const mouseCurrent = useRef({ x: 0, y: 0 });
   const [mouseState, setMouseState] = useState({ x: 0, y: 0 });
 
-  // Auto-advance carousel
   useEffect(() => {
     if (!heroReady || isPaused || slides.length <= 1) return;
     const interval = setInterval(() => {
@@ -29,7 +27,6 @@ export default function HeroSection({ heroReady }) {
     return () => clearInterval(interval);
   }, [heroReady, isPaused, slides.length]);
 
-  // Smooth rAF mouse tracking interpolation
   useEffect(() => {
     let rafId;
     const update = () => {
@@ -49,8 +46,8 @@ export default function HeroSection({ heroReady }) {
   const handleMouseMove = (e) => {
     if (!heroRef.current) return;
     const rect = heroRef.current.getBoundingClientRect();
-    const normX = ((e.clientX - rect.left) / rect.width - 0.5) * 2; // -1 to 1
-    const normY = ((e.clientY - rect.top) / rect.height - 0.5) * 2; // -1 to 1
+    const normX = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+    const normY = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
     mouseTarget.current = { x: normX, y: normY };
   };
 
@@ -62,8 +59,8 @@ export default function HeroSection({ heroReady }) {
 
   const getSlotRole = (index) => {
     if (index === activeIdx) return 'slot-focus';
-    if (index === (activeIdx + 1) % total) return 'slot-upcoming'; // Left side
-    if (index === (activeIdx - 1 + total) % total) return 'slot-passed'; // Right side
+    if (index === (activeIdx + 1) % total) return 'slot-upcoming';
+    if (index === (activeIdx - 1 + total) % total) return 'slot-passed';
     if (index === (activeIdx + 2) % total) return 'slot-staged-left';
     return 'slot-hidden-right';
   };
@@ -83,6 +80,77 @@ export default function HeroSection({ heroReady }) {
           transform: `translate(${mouseState.x * 140}px, ${mouseState.y * 100}px)`,
         }}
       />
+
+      {/* Mouse-tracked geometric background circles, lines & smaller elements */}
+      <div className="hero-bg-decor" aria-hidden="true">
+        <div
+          className="bg-circle-outline hero-ring-lg"
+          style={{
+            transform: `translate3d(${mouseState.x * -28}px, ${mouseState.y * -20}px, 0)`,
+          }}
+        />
+        <div
+          className="bg-circle-outline bg-circle-dashed hero-ring-md"
+          style={{
+            transform: `translate3d(${mouseState.x * 36}px, ${mouseState.y * 24}px, 0)`,
+          }}
+        />
+        <div
+          className="bg-circle-outline hero-ring-sm"
+          style={{
+            transform: `translate3d(${mouseState.x * -45}px, ${mouseState.y * 30}px, 0)`,
+          }}
+        />
+        <div
+          className="bg-line-across hero-line-1"
+          style={{
+            transform: `rotate(-14deg) translate3d(${mouseState.x * 22}px, ${mouseState.y * 16}px, 0)`,
+          }}
+        />
+        <div
+          className="bg-line-across hero-line-2"
+          style={{
+            transform: `rotate(10deg) translate3d(${mouseState.x * -18}px, ${mouseState.y * -14}px, 0)`,
+          }}
+        />
+        <div
+          className="bg-line-vertical hero-line-3"
+          style={{
+            transform: `translate3d(${mouseState.x * 30}px, ${mouseState.y * -10}px, 0)`,
+          }}
+        />
+        {/* Smaller floating geometric elements */}
+        <span
+          className="bg-plus hero-plus-1"
+          style={{
+            transform: `translate3d(${mouseState.x * 52}px, ${mouseState.y * 36}px, 0)`,
+          }}
+        />
+        <span
+          className="bg-plus hero-plus-2"
+          style={{
+            transform: `translate3d(${mouseState.x * -48}px, ${mouseState.y * -34}px, 0)`,
+          }}
+        />
+        <span
+          className="bg-dot hero-dot-1"
+          style={{
+            transform: `translate3d(${mouseState.x * 64}px, ${mouseState.y * -42}px, 0)`,
+          }}
+        />
+        <span
+          className="bg-dot hero-dot-2"
+          style={{
+            transform: `translate3d(${mouseState.x * -56}px, ${mouseState.y * 40}px, 0)`,
+          }}
+        />
+        <span
+          className="bg-mini-square hero-sq-1"
+          style={{
+            transform: `rotate(24deg) translate3d(${mouseState.x * 42}px, ${mouseState.y * 30}px, 0)`,
+          }}
+        />
+      </div>
 
       {/* Top Hero Copy with staggered animations */}
       <div className="hero-header">
@@ -104,7 +172,7 @@ export default function HeroSection({ heroReady }) {
         onMouseEnter={() => setIsPaused(true)}
         onMouseLeave={() => setIsPaused(false)}
       >
-        {/* "Techs": in FRONT of upcoming (Left, z:10), BEHIND in-focus (Center, z:30) */}
+        {/* "Techs": moved higher, in FRONT of upcoming (Left, z:10), BEHIND in-focus (Center, z:30) */}
         <div
           className="hero-depth-word word-techs"
           style={{
@@ -115,7 +183,7 @@ export default function HeroSection({ heroReady }) {
           Techs
         </div>
 
-        {/* "Achieved": in FRONT of passed (Right, z:10), BEHIND in-focus (Center, z:30) */}
+        {/* "Achieved": moved lower & outwards right, in FRONT of passed (Right, z:10), BEHIND in-focus (Center, z:30) */}
         <div
           className="hero-depth-word word-achieved"
           style={{
@@ -175,7 +243,10 @@ export default function HeroSection({ heroReady }) {
           onClick={() => setActiveIdx((prev) => (prev + 1) % total)}
           aria-label="Bring next screenshot from left"
         >
-          &#8592; Next
+          <svg viewBox="0 0 24 24" className="btn-arrow-svg" aria-hidden="true">
+            <path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+          Next
         </button>
 
         <div className="carousel-dots">
@@ -198,7 +269,10 @@ export default function HeroSection({ heroReady }) {
           onClick={() => setActiveIdx((prev) => (prev - 1 + total) % total)}
           aria-label="Previous screenshot"
         >
-          Prev &#8594;
+          Prev
+          <svg viewBox="0 0 24 24" className="btn-arrow-svg" aria-hidden="true">
+            <path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
         </button>
       </div>
     </section>
