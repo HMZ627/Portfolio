@@ -1,4 +1,5 @@
 import React, { useRef, useState } from 'react';
+import ScrollReveal from './ScrollReveal';
 
 const SERVICES = [
   {
@@ -125,52 +126,58 @@ export default function ServicesSection() {
       <div className="container section-content-layer">
         <div className="services-layout">
           <div className="services-profile-col">
-            <span className="section-eyebrow">Who Builds It</span>
-            <h2 className="section-heading">
-              Services crafted with <span>engineering precision</span>
-            </h2>
-            <p className="section-lead">
-              At HMZ-Softwares, every line of code is written for speed, clarity,
-              and long-term reliability.
-            </p>
+            <ScrollReveal variant="left" delay={40}>
+              <span className="section-eyebrow">Who Builds It</span>
+              <h2 className="section-heading">
+                Services crafted with <span>engineering precision</span>
+              </h2>
+              <p className="section-lead">
+                At HMZ-Softwares, every line of code is written for speed, clarity,
+                and long-term reliability.
+              </p>
+            </ScrollReveal>
 
-            <div className="self-card">
-              <div className="self-image-wrap">
-                {!imgError ? (
-                  <img
-                    src="/self.png"
-                    alt="Founder of HMZ-Softwares"
-                    className="self-img"
-                    onError={() => setImgError(true)}
-                  />
-                ) : (
-                  <div className="self-fallback">
-                    <span>HMZ</span>
-                    <small>Place public/self.png here</small>
-                  </div>
-                )}
+            <ScrollReveal variant="left" delay={180}>
+              <div className="self-card">
+                <div className="self-image-wrap">
+                  {!imgError ? (
+                    <img
+                      src="/self.png"
+                      alt="Founder of HMZ-Softwares"
+                      className="self-img"
+                      onError={() => setImgError(true)}
+                    />
+                  ) : (
+                    <div className="self-fallback">
+                      <span>HMZ</span>
+                      <small>Place public/self.png here</small>
+                    </div>
+                  )}
+                </div>
+                <div className="self-meta">
+                  <h3>HMZ-Softwares</h3>
+                  <p>Software &amp; Full-Stack Development</p>
+                </div>
               </div>
-              <div className="self-meta">
-                <h3>HMZ-Softwares</h3>
-                <p>Software &amp; Full-Stack Development</p>
-              </div>
-            </div>
+            </ScrollReveal>
           </div>
 
           <div className="services-grid">
             {SERVICES.map((service, idx) => (
-              <article
+              <ScrollReveal
                 key={service.key}
-                className={`service-card ${
-                  idx === SERVICES.length - 1 ? 'service-card-wide' : ''
-                }`}
+                variant={idx % 2 === 0 ? 'up' : 'right'}
+                delay={idx * 95}
+                className={idx === SERVICES.length - 1 ? 'service-card-wide' : ''}
               >
-                <div className="service-icon-box" aria-hidden="true">
-                  {service.icon}
-                </div>
-                <h3>{service.title}</h3>
-                <p>{service.desc}</p>
-              </article>
+                <article className="service-card">
+                  <div className="service-icon-box" aria-hidden="true">
+                    {service.icon}
+                  </div>
+                  <h3>{service.title}</h3>
+                  <p>{service.desc}</p>
+                </article>
+              </ScrollReveal>
             ))}
           </div>
         </div>
