@@ -38,7 +38,6 @@ export default function GlobeBackground() {
     const globeGroup = new THREE.Group();
     const radius = 2.05;
 
-    // 1. Subtle translucent core sphere
     const sphereGeo = new THREE.SphereGeometry(radius * 0.992, 48, 48);
     const sphereMat = new THREE.MeshBasicMaterial({
       color: 0x091a3e,
@@ -47,7 +46,6 @@ export default function GlobeBackground() {
     });
     globeGroup.add(new THREE.Mesh(sphereGeo, sphereMat));
 
-    // 2. Wireframe graticule grid
     const wireGeo = new THREE.SphereGeometry(radius, 28, 18);
     const wireMat = new THREE.MeshBasicMaterial({
       color: 0x3b82f6,
@@ -57,7 +55,6 @@ export default function GlobeBackground() {
     });
     globeGroup.add(new THREE.Mesh(wireGeo, wireMat));
 
-    // 3. Outlined continents
     const continentMat = new THREE.LineBasicMaterial({
       color: 0x7dd3fc,
       transparent: true,
@@ -71,14 +68,13 @@ export default function GlobeBackground() {
       globeGroup.add(line);
     });
 
-    // Slight axial tilt
     globeGroup.rotation.z = 0.2;
     globeGroup.rotation.x = 0.22;
     scene.add(globeGroup);
 
     let animId;
     const animate = () => {
-      globeGroup.rotation.y += 0.0014; // Slow smooth rotation
+      globeGroup.rotation.y += 0.0032; // Slightly faster smooth rotation
       renderer.render(scene, camera);
       animId = requestAnimationFrame(animate);
     };
