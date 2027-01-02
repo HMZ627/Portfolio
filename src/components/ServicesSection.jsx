@@ -143,7 +143,7 @@ export default function ServicesSection() {
                   {!imgError ? (
                     <img
                       src="/self.png"
-                      alt="Founder of HMZ-Softwares"
+                      alt="M.Zaki - HMZ-Softwares"
                       className="self-img"
                       onError={() => setImgError(true)}
                     />
@@ -155,8 +155,9 @@ export default function ServicesSection() {
                   )}
                 </div>
                 <div className="self-meta">
-                  <h3>HMZ-Softwares</h3>
-                  <p>Software &amp; Full-Stack Development</p>
+                  <h3 className="self-owner-name">M.Zaki</h3>
+                  <p className="self-company-name">HMZ-Softwares</p>
+                  <p className="self-role-desc">Software &amp; Full-Stack Development</p>
                 </div>
               </div>
             </ScrollReveal>
