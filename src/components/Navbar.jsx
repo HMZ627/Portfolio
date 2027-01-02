@@ -3,9 +3,21 @@ import React, { useState } from 'react';
 export default function Navbar({ heroReady }) {
   const [logoError, setLogoError] = useState(false);
 
+  const scrollToSection = (e, id) => {
+    e.preventDefault();
+    const target = document.getElementById(id);
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
+
   return (
     <header className={`navbar ${heroReady ? 'stagger-visible' : ''}`}>
-      <a href="#hero" className="nav-brand">
+      <a
+        href="#hero"
+        className="nav-brand"
+        onClick={(e) => scrollToSection(e, 'hero')}
+      >
         {!logoError ? (
           <img
             src="/logo.png"
@@ -20,10 +32,22 @@ export default function Navbar({ heroReady }) {
       </a>
 
       <nav className="nav-links">
-        <a href="#hero">Projects</a>
-        <a href="#services">Services</a>
-        <a href="#commitments">Guarantee</a>
-        <a href="#contact" className="nav-cta">Contact</a>
+        <a href="#hero" onClick={(e) => scrollToSection(e, 'hero')}>
+          Projects
+        </a>
+        <a href="#services" onClick={(e) => scrollToSection(e, 'services')}>
+          Services
+        </a>
+        <a href="#commitments" onClick={(e) => scrollToSection(e, 'commitments')}>
+          Guarantee
+        </a>
+        <a
+          href="#contact"
+          className="nav-cta"
+          onClick={(e) => scrollToSection(e, 'contact')}
+        >
+          Contact
+        </a>
       </nav>
     </header>
   );
