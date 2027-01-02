@@ -1,4 +1,4 @@
-import React, { useCallback, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import IntroOverlay from './components/IntroOverlay';
 import Navbar from './components/Navbar';
 import HeroSection from './components/HeroSection';
@@ -12,7 +12,29 @@ export default function App() {
   const [globeOffset, setGlobeOffset] = useState({ x: 0, y: 0 });
   const globeWrapperRef = useRef(null);
 
+  // Force page to start at the top (Hero section) on initial load / refresh
+  useLayoutEffect(() => {
+    if ('scrollRestoration' in window.history) {
+      window.history.scrollRestoration = 'manual';
+    }
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+  }, []);
+
+  // Prevent scrolling down behind the intro overlay until Hero is ready
+  useEffect(() => {
+    if (!heroReady) {
+      document.body.style.overflow = 'hidden';
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    } else {
+      document.body.style.overflow = '';
+    }
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [heroReady]);
+
   const handleIntroComplete = useCallback(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
     setHeroReady(true);
   }, []);
 
