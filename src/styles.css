@@ -171,7 +171,7 @@ body {
   border-radius: 50%;
   border: 2.5px solid rgba(255, 255, 255, 0.22);
   will-change: transform;
-  transition: transform 0.14s ease-out;
+  transition: transform 0.08s linear;
 }
 
 .bg-circle-dashed {
@@ -183,7 +183,7 @@ body {
   border-radius: 14px;
   border: 2.5px solid rgba(255, 255, 255, 0.2);
   will-change: transform;
-  transition: transform 0.14s ease-out;
+  transition: transform 0.08s linear;
 }
 
 .bg-rect-dashed {
@@ -204,7 +204,7 @@ body {
     transparent 100%
   );
   will-change: transform;
-  transition: transform 0.14s ease-out;
+  transition: transform 0.08s linear;
 }
 
 .bg-line-vertical {
@@ -219,7 +219,7 @@ body {
     transparent 100%
   );
   will-change: transform;
-  transition: transform 0.14s ease-out;
+  transition: transform 0.08s linear;
 }
 
 .bg-plus {
@@ -227,7 +227,7 @@ body {
   width: 20px;
   height: 20px;
   will-change: transform;
-  transition: transform 0.14s ease-out;
+  transition: transform 0.08s linear;
 }
 
 .bg-plus::before,
@@ -261,7 +261,7 @@ body {
   border-radius: 50%;
   background: rgba(165, 243, 252, 0.65);
   will-change: transform;
-  transition: transform 0.14s ease-out;
+  transition: transform 0.08s linear;
 }
 
 .bg-mini-square {
@@ -271,28 +271,115 @@ body {
   border: 2.5px solid rgba(255, 255, 255, 0.4);
   border-radius: 4px;
   will-change: transform;
-  transition: transform 0.14s ease-out;
+  transition: transform 0.08s linear;
 }
 
-/* Hero Outlined Circles, Rectangles, Lines & Small Shapes */
-.hero-ring-lg { width: 520px; height: 520px; top: -120px; left: -110px; }
-.hero-ring-md { width: 340px; height: 340px; bottom: -60px; right: -70px; }
-.hero-ring-sm { width: 150px; height: 150px; top: 24%; right: 12%; }
-.hero-ring-xs { width: 84px; height: 84px; bottom: 20%; left: 18%; }
-.hero-ring-center { width: 420px; height: 420px; top: 34%; left: 36%; }
+/* Hero Outlined Circles, Rectangles, Lines & Small Shapes (Driven by --mx/--my for instant tracking) */
+.hero-bg-decor .bg-circle-outline,
+.hero-bg-decor .bg-rect-outline,
+.hero-bg-decor .bg-line-across,
+.hero-bg-decor .bg-line-vertical,
+.hero-bg-decor .bg-plus,
+.hero-bg-decor .bg-dot,
+.hero-bg-decor .bg-mini-square {
+  transition: none;
+}
 
-.hero-rect-1 { width: 210px; height: 125px; top: 18%; left: 10%; }
-.hero-rect-2 { width: 180px; height: 110px; bottom: 15%; right: 14%; }
-.hero-rect-3 { width: 130px; height: 85px; top: 52%; left: 72%; }
+.hero-ring-lg {
+  width: 520px;
+  height: 520px;
+  top: -120px;
+  left: -110px;
+  transform: translate3d(calc(var(--mx, 0) * -82px), calc(var(--my, 0) * -58px), 0);
+}
+.hero-ring-md {
+  width: 340px;
+  height: 340px;
+  bottom: -60px;
+  right: -70px;
+  transform: translate3d(calc(var(--mx, 0) * 92px), calc(var(--my, 0) * 66px), 0);
+}
+.hero-ring-sm {
+  width: 150px;
+  height: 150px;
+  top: 24%;
+  right: 12%;
+  transform: translate3d(calc(var(--mx, 0) * -112px), calc(var(--my, 0) * 74px), 0);
+}
+.hero-ring-xs {
+  width: 84px;
+  height: 84px;
+  bottom: 20%;
+  left: 18%;
+  transform: translate3d(calc(var(--mx, 0) * 126px), calc(var(--my, 0) * -84px), 0);
+}
+.hero-ring-center {
+  width: 420px;
+  height: 420px;
+  top: 34%;
+  left: 36%;
+  transform: translate3d(calc(var(--mx, 0) * -56px), calc(var(--my, 0) * 44px), 0);
+}
 
-.hero-line-1 { top: 28%; }
-.hero-line-2 { top: 74%; }
-.hero-line-3 { left: 22%; }
-.hero-plus-1 { top: 22%; left: 16%; }
-.hero-plus-2 { bottom: 18%; right: 19%; }
-.hero-dot-1 { top: 34%; right: 24%; }
-.hero-dot-2 { bottom: 26%; left: 12%; }
-.hero-sq-1 { top: 62%; left: 26%; }
+.hero-rect-1 {
+  width: 210px;
+  height: 125px;
+  top: 18%;
+  left: 10%;
+  transform: rotate(-12deg) translate3d(calc(var(--mx, 0) * 98px), calc(var(--my, 0) * -62px), 0);
+}
+.hero-rect-2 {
+  width: 180px;
+  height: 110px;
+  bottom: 15%;
+  right: 14%;
+  transform: rotate(16deg) translate3d(calc(var(--mx, 0) * -94px), calc(var(--my, 0) * 68px), 0);
+}
+.hero-rect-3 {
+  width: 130px;
+  height: 85px;
+  top: 52%;
+  left: 72%;
+  transform: rotate(8deg) translate3d(calc(var(--mx, 0) * 76px), calc(var(--my, 0) * 56px), 0);
+}
+
+.hero-line-1 {
+  top: 28%;
+  transform: rotate(-14deg) translate3d(calc(var(--mx, 0) * 64px), calc(var(--my, 0) * 46px), 0);
+}
+.hero-line-2 {
+  top: 74%;
+  transform: rotate(10deg) translate3d(calc(var(--mx, 0) * -60px), calc(var(--my, 0) * -44px), 0);
+}
+.hero-line-3 {
+  left: 22%;
+  transform: translate3d(calc(var(--mx, 0) * 84px), calc(var(--my, 0) * -32px), 0);
+}
+.hero-plus-1 {
+  top: 22%;
+  left: 16%;
+  transform: translate3d(calc(var(--mx, 0) * 130px), calc(var(--my, 0) * 94px), 0);
+}
+.hero-plus-2 {
+  bottom: 18%;
+  right: 19%;
+  transform: translate3d(calc(var(--mx, 0) * -122px), calc(var(--my, 0) * -86px), 0);
+}
+.hero-dot-1 {
+  top: 34%;
+  right: 24%;
+  transform: translate3d(calc(var(--mx, 0) * 150px), calc(var(--my, 0) * -98px), 0);
+}
+.hero-dot-2 {
+  bottom: 26%;
+  left: 12%;
+  transform: translate3d(calc(var(--mx, 0) * -135px), calc(var(--my, 0) * 96px), 0);
+}
+.hero-sq-1 {
+  top: 62%;
+  left: 26%;
+  transform: rotate(24deg) translate3d(calc(var(--mx, 0) * 112px), calc(var(--my, 0) * 82px), 0);
+}
 
 /* Services (Light Theme) Decor */
 .light-decor .bg-circle-outline { border-color: rgba(0, 87, 255, 0.17); }
@@ -417,11 +504,13 @@ body {
    4. HERO SECTION & STAGGERED ENTRANCE
    ========================================================= */
 .hero-section {
+  --mx: 0;
+  --my: 0;
   position: relative;
   min-height: 100vh;
   background: radial-gradient(circle at 50% 25%, #166bff 0%, var(--brand-blue) 55%, var(--brand-blue-dark) 100%);
   color: #ffffff;
-  padding: 6.8rem 1.5rem 3.5rem;
+  padding: 6.4rem 1.5rem 3.2rem;
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -442,6 +531,7 @@ body {
   pointer-events: none;
   filter: blur(28px);
   will-change: transform;
+  transform: translate3d(calc(var(--mx, 0) * 200px), calc(var(--my, 0) * 140px), 0);
 }
 
 .hero-header {
@@ -502,14 +592,14 @@ body {
 .hero-ready .stagger-5 { transition-delay: 0.58s; }
 
 /* =========================================================
-   5. HERO CAROUSEL (Sharp Rectangular Screenshots, Left -> Center -> Right)
+   5. HERO CAROUSEL (Bigger Sharp-Edged Screenshots, Higher Upcoming, Lower Passed)
    ========================================================= */
 .carousel-stage {
   position: relative;
   z-index: 15;
-  width: 100vw; /* Full viewport width so side screens enter from left edge & exit right edge */
-  height: clamp(320px, 44vw, 500px);
-  margin: 1.6rem 0 1.2rem;
+  width: 100vw;
+  height: clamp(350px, 48vw, 560px);
+  margin: 1.4rem 0 1.2rem;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -531,13 +621,15 @@ body {
 }
 
 .word-techs {
-  top: 20%;
+  top: 14%;
   left: clamp(3%, 7vw, 10%);
+  transform: translate3d(calc(var(--mx, 0) * -28px), calc(var(--my, 0) * -18px), 0);
 }
 
 .word-achieved {
-  top: 70%;
+  top: 74%;
   right: clamp(1%, 3vw, 5%);
+  transform: translate3d(calc(var(--mx, 0) * 28px), calc(var(--my, 0) * 18px), 0);
 }
 
 .carousel-track {
@@ -551,7 +643,7 @@ body {
 
 .screenshot-slot {
   position: absolute;
-  width: clamp(270px, 44vw, 630px);
+  width: clamp(300px, 50vw, 760px);
   cursor: pointer;
   transition:
     transform 0.85s cubic-bezier(0.22, 1, 0.36, 1),
@@ -565,12 +657,19 @@ body {
   will-change: transform;
 }
 
-/* Entering from LEFT side of screen */
+/* Entering from LEFT side, positioned higher */
 .slot-upcoming {
   z-index: 10;
   opacity: 0.78;
   filter: brightness(0.8) saturate(0.92);
-  transform: translate3d(-44vw, -16%, 0) scale(0.72);
+  transform: translate3d(-45vw, -28%, 0) scale(0.75);
+}
+
+.slot-upcoming .screenshot-tilt {
+  transform: perspective(1200px)
+    translate3d(calc(var(--mx, 0) * 32px), calc(var(--my, 0) * 22px), 0)
+    rotateX(calc(var(--my, 0) * -5deg))
+    rotateY(calc(var(--mx, 0) * 7deg));
 }
 
 /* In focus at CENTER */
@@ -581,12 +680,26 @@ body {
   transform: translate3d(0, 0, 0) scale(1);
 }
 
-/* Exiting out RIGHT side of screen */
+.slot-focus .screenshot-tilt {
+  transform: perspective(1200px)
+    translate3d(calc(var(--mx, 0) * 20px), calc(var(--my, 0) * 15px), 0)
+    rotateX(calc(var(--my, 0) * -8deg))
+    rotateY(calc(var(--mx, 0) * 10deg));
+}
+
+/* Exiting out RIGHT side, positioned lower */
 .slot-passed {
   z-index: 10;
   opacity: 0.78;
   filter: brightness(0.8) saturate(0.92);
-  transform: translate3d(44vw, 16%, 0) scale(0.72);
+  transform: translate3d(45vw, 28%, 0) scale(0.75);
+}
+
+.slot-passed .screenshot-tilt {
+  transform: perspective(1200px)
+    translate3d(calc(var(--mx, 0) * -30px), calc(var(--my, 0) * 22px), 0)
+    rotateX(calc(var(--my, 0) * -5deg))
+    rotateY(calc(var(--mx, 0) * 7deg));
 }
 
 /* Waiting off-screen LEFT */
@@ -594,7 +707,7 @@ body {
   z-index: 1;
   opacity: 0;
   pointer-events: none;
-  transform: translate3d(-105vw, -20%, 0) scale(0.6);
+  transform: translate3d(-105vw, -30%, 0) scale(0.6);
 }
 
 /* Exited off-screen RIGHT */
@@ -602,10 +715,10 @@ body {
   z-index: 1;
   opacity: 0;
   pointer-events: none;
-  transform: translate3d(105vw, 20%, 0) scale(0.6);
+  transform: translate3d(105vw, 30%, 0) scale(0.6);
 }
 
-/* Sharp rectangular edges (no laptop frame, no rounded corners) */
+/* Sharp rectangular edges */
 .screenshot-box {
   position: relative;
   width: 100%;
@@ -1080,7 +1193,7 @@ body {
   background:
     radial-gradient(120% 65% at 50% 0%, rgba(155, 114, 203, 0.14) 0%, rgba(66, 133, 244, 0.06) 40%, transparent 72%),
     #000000;
-  border-radius: 22px; /* 24px - 2px = 22px exact concentric */
+  border-radius: 22px;
   padding: 1.9rem;
   display: flex;
   flex-direction: column;
@@ -1189,20 +1302,20 @@ body {
   }
 
   .slot-upcoming {
-    transform: translate3d(-46vw, -14%, 0) scale(0.66);
+    transform: translate3d(-46vw, -22%, 0) scale(0.66);
   }
 
   .slot-passed {
-    transform: translate3d(46vw, 14%, 0) scale(0.66);
+    transform: translate3d(46vw, 22%, 0) scale(0.66);
   }
 
   .word-techs {
-    top: 18%;
+    top: 12%;
     left: 3%;
   }
 
   .word-achieved {
-    top: 72%;
+    top: 76%;
     right: 2%;
   }
 
