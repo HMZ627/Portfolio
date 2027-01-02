@@ -65,6 +65,44 @@ export default function HeroSection({ heroReady }) {
     return 'slot-hidden-right';
   };
 
+  const getMouseTiltStyle = (role) => {
+    if (role === 'slot-focus') {
+      // Tilts on whichever side the mouse goes + slight follow offset
+      return {
+        transform: `perspective(1200px) translate3d(${mouseState.x * 16}px, ${
+          mouseState.y * 12
+        }px, 0) rotateX(${mouseState.y * -7}deg) rotateY(${mouseState.x * 9}deg)`,
+      };
+    }
+    if (role === 'slot-upcoming') {
+      // Upcoming (left) also moves & tilts softly with mouse
+      return {
+        transform: `perspective(1200px) translate3d(${mouseState.x * 26}px, ${
+          mouseState.y * 18
+        }px, 0) rotateX(${mouseState.y * -4}deg) rotateY(${mouseState.x * 6}deg)`,
+      };
+    }
+    if (role === 'slot-passed') {
+      // Passed (right) also moves & tilts softly with mouse
+      return {
+        transform: `perspective(1200px) translate3d(${mouseState.x * -24}px, ${
+          mouseState.y * 18
+        }px, 0) rotateX(${mouseState.y * -4}deg) rotateY(${mouseState.x * 6}deg)`,
+      };
+    }
+    return undefined;
+  };
+
+  const handleSlideClick = (idx, role, url) => {
+    if (role === 'slot-focus') {
+      if (url) {
+        window.open(url, '_blank', 'noopener,noreferrer');
+      }
+      return;
+    }
+    setActiveIdx(idx);
+  };
+
   return (
     <section
       id="hero"
@@ -73,7 +111,6 @@ export default function HeroSection({ heroReady }) {
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
     >
-      {/* Mouse-tracking radial spotlight */}
       <div
         className="hero-mouse-glow"
         style={{
@@ -81,9 +118,8 @@ export default function HeroSection({ heroReady }) {
         }}
       />
 
-      {/* Mouse-tracked geometric outlines strictly BEHIND screenshots (z-index: 5) */}
+      {/* Geometric outlines strictly behind screenshots */}
       <div className="hero-bg-decor" aria-hidden="true">
-        {/* Outlined Circles */}
         <div
           className="bg-circle-outline hero-ring-lg"
           style={{
@@ -115,7 +151,6 @@ export default function HeroSection({ heroReady }) {
           }}
         />
 
-        {/* Outlined Rectangles */}
         <div
           className="bg-rect-outline hero-rect-1"
           style={{
@@ -135,7 +170,6 @@ export default function HeroSection({ heroReady }) {
           }}
         />
 
-        {/* Crossing Lines */}
         <div
           className="bg-line-across hero-line-1"
           style={{
@@ -155,7 +189,6 @@ export default function HeroSection({ heroReady }) {
           }}
         />
 
-        {/* Smaller Floating Elements */}
         <span
           className="bg-plus hero-plus-1"
           style={{
@@ -188,7 +221,7 @@ export default function HeroSection({ heroReady }) {
         />
       </div>
 
-      {/* Top Hero Copy with staggered animations */}
+      {/* Hero Copy */}
       <div className="hero-header">
         <span className="hero-pill stagger-item stagger-1">
           Engineering Digital Excellence
@@ -202,7 +235,7 @@ export default function HeroSection({ heroReady }) {
         </p>
       </div>
 
-      {/* Carousel Stage (z-index: 15, always above background outlines) */}
+      {/* Full-Width Carousel Stage so screenshots enter from LEFT edge & exit out RIGHT edge */}
       <div
         className="carousel-stage stagger-item stagger-4"
         onMouseEnter={() => setIsPaused(true)}
@@ -236,31 +269,42 @@ export default function HeroSection({ heroReady }) {
             return (
               <div
                 key={`${project.id}-${idx}`}
-                className={`laptop-slide ${role}`}
-                onClick={() => setActiveIdx(idx)}
-                style={
-                  isFocus
-                    ? {
-                        transform: `translate3d(0, 0, 0) scale(1) rotateX(${
-                          mouseState.y * -4
-                        }deg) rotateY(${mouseState.x * 6}deg)`,
-                      }
-                    : undefined
-                }
+                className={`screenshot-slot ${role}`}
+                onClick={() => handleSlideClick(idx, role, project.url)}
               >
-                <div className="laptop-frame">
-                  <div className="laptop-camera-dot" />
-                  <div className="laptop-screen">
+                <div
+                  className="screenshot-tilt"
+                  style={getMouseTiltStyle(role)}
+                >
+                  <div className="screenshot-box">
                     <img
                       src={project.src}
                       alt={project.label}
                       loading="eager"
                       draggable="false"
                     />
+                    {isFocus && project.url && (
+                      <a
+                        href={project.url}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="screenshot-visit-btn"
+                        onClick={(e) => e.stopPropagation()}
+                      >
+                        Visit Project
+                        <svg viewBox="0 0 24 24" className="visit-arrow-svg" aria-hidden="true">
+                          <path
+                            d="M7 17L17 7M9 7h8v8"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="2"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                          />
+                        </svg>
+                      </a>
+                    )}
                   </div>
-                </div>
-                <div className="laptop-base">
-                  <div className="laptop-notch" />
                 </div>
               </div>
             );
@@ -268,7 +312,7 @@ export default function HeroSection({ heroReady }) {
         </div>
       </div>
 
-      {/* Carousel Controls & Dots */}
+      {/* Controls */}
       <div className="carousel-controls stagger-item stagger-5">
         <button
           type="button"
