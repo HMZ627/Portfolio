@@ -945,7 +945,7 @@ body {
 }
 
 /* =========================================================
-   8. CONTACT SECTION (GEMINI COLOR THEME + RESPECTIVE ICONS)
+   8. CONTACT SECTION (BLACK CARDS + ROTATING GEMINI BORDERS)
    ========================================================= */
 .contact-section {
   padding: 4.5rem 0 3.5rem;
@@ -958,7 +958,12 @@ body {
   font-size: 0.82rem;
   font-weight: 600;
   margin-bottom: 0.9rem;
-  background: linear-gradient(90deg, rgba(66, 133, 244, 0.18), rgba(155, 114, 203, 0.22), rgba(217, 101, 112, 0.18));
+  background: linear-gradient(
+    90deg,
+    rgba(66, 133, 244, 0.18),
+    rgba(155, 114, 203, 0.22),
+    rgba(217, 101, 112, 0.18)
+  );
   border: 1px solid rgba(155, 114, 203, 0.35);
   color: #e2e8f0;
 }
@@ -988,26 +993,56 @@ body {
   text-decoration: none;
   color: inherit;
   border-radius: 24px;
-  padding: 1.5px;
-  background: linear-gradient(
-    135deg,
-    rgba(66, 133, 244, 0.65),
-    rgba(155, 114, 203, 0.65),
-    rgba(217, 101, 112, 0.65)
-  );
+  padding: 2px; /* Border thickness */
+  overflow: hidden;
+  background: #000000;
   transition: transform 0.28s ease, box-shadow 0.28s ease;
+}
+
+/* Slowly rotating Gemini-colored gradient layer behind the black card body */
+.gemini-card::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 220%;
+  aspect-ratio: 1 / 1;
+  background: conic-gradient(
+    from 0deg,
+    #4285f4,
+    #9b72cb,
+    #d96570,
+    #9b72cb,
+    #4285f4
+  );
+  transform: translate(-50%, -50%) rotate(0deg);
+  animation: rotateGeminiBorder 8s linear infinite;
+  will-change: transform;
+  z-index: 0;
+}
+
+@keyframes rotateGeminiBorder {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
 }
 
 .gemini-card:hover {
   transform: translateY(-6px);
-  box-shadow: 0 22px 48px rgba(155, 114, 203, 0.22);
+  box-shadow:
+    0 20px 44px rgba(66, 133, 244, 0.2),
+    0 12px 30px rgba(217, 101, 112, 0.16);
 }
 
 .gemini-card-inner {
+  position: relative;
+  z-index: 1;
   height: 100%;
-  background: var(--gemini-card);
-  backdrop-filter: blur(20px);
-  border-radius: 22.5px;
+  background: #000000; /* Pure black card surface */
+  border-radius: 22px;
   padding: 1.9rem;
   display: flex;
   flex-direction: column;
@@ -1045,7 +1080,7 @@ body {
 
 .gemini-card p {
   margin: 0 0 1.4rem;
-  color: #c4c7c5;
+  color: #a1a1aa;
   font-size: 0.92rem;
   line-height: 1.55;
 }
@@ -1065,8 +1100,8 @@ body {
 }
 
 .gemini-copy-btn {
-  background: rgba(255, 255, 255, 0.09);
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.18);
   color: #e3e3e3;
   border-radius: 999px;
   padding: 0.32rem 0.8rem;
@@ -1085,6 +1120,12 @@ body {
   text-align: center;
   color: rgba(226, 232, 240, 0.6);
   font-size: 0.86rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gemini-card::before {
+    animation: none;
+  }
 }
 
 /* =========================================================
