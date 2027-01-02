@@ -17,7 +17,6 @@ export default function HeroSection({ heroReady }) {
   const heroRef = useRef(null);
   const mouseTarget = useRef({ x: 0, y: 0 });
   const mouseCurrent = useRef({ x: 0, y: 0 });
-  const [mouseState, setMouseState] = useState({ x: 0, y: 0 });
 
   useEffect(() => {
     if (!heroReady || isPaused || slides.length <= 1) return;
@@ -27,18 +26,23 @@ export default function HeroSection({ heroReady }) {
     return () => clearInterval(interval);
   }, [heroReady, isPaused, slides.length]);
 
+  // Zero-rerender 60-120fps mouse tracking via CSS custom properties (--mx, --my)
   useEffect(() => {
     let rafId;
-    const update = () => {
-      mouseCurrent.current.x += (mouseTarget.current.x - mouseCurrent.current.x) * 0.11;
-      mouseCurrent.current.y += (mouseTarget.current.y - mouseCurrent.current.y) * 0.11;
+    const lerp = 0.22; // Fast & silky smooth response
 
-      setMouseState({
-        x: mouseCurrent.current.x,
-        y: mouseCurrent.current.y,
-      });
+    const update = () => {
+      mouseCurrent.current.x += (mouseTarget.current.x - mouseCurrent.current.x) * lerp;
+      mouseCurrent.current.y += (mouseTarget.current.y - mouseCurrent.current.y) * lerp;
+
+      if (heroRef.current) {
+        heroRef.current.style.setProperty('--mx', mouseCurrent.current.x.toFixed(4));
+        heroRef.current.style.setProperty('--my', mouseCurrent.current.y.toFixed(4));
+      }
+
       rafId = requestAnimationFrame(update);
     };
+
     rafId = requestAnimationFrame(update);
     return () => cancelAnimationFrame(rafId);
   }, []);
@@ -65,34 +69,6 @@ export default function HeroSection({ heroReady }) {
     return 'slot-hidden-right';
   };
 
-  const getMouseTiltStyle = (role) => {
-    if (role === 'slot-focus') {
-      // Tilts on whichever side the mouse goes + slight follow offset
-      return {
-        transform: `perspective(1200px) translate3d(${mouseState.x * 16}px, ${
-          mouseState.y * 12
-        }px, 0) rotateX(${mouseState.y * -7}deg) rotateY(${mouseState.x * 9}deg)`,
-      };
-    }
-    if (role === 'slot-upcoming') {
-      // Upcoming (left) also moves & tilts softly with mouse
-      return {
-        transform: `perspective(1200px) translate3d(${mouseState.x * 26}px, ${
-          mouseState.y * 18
-        }px, 0) rotateX(${mouseState.y * -4}deg) rotateY(${mouseState.x * 6}deg)`,
-      };
-    }
-    if (role === 'slot-passed') {
-      // Passed (right) also moves & tilts softly with mouse
-      return {
-        transform: `perspective(1200px) translate3d(${mouseState.x * -24}px, ${
-          mouseState.y * 18
-        }px, 0) rotateX(${mouseState.y * -4}deg) rotateY(${mouseState.x * 6}deg)`,
-      };
-    }
-    return undefined;
-  };
-
   const handleSlideClick = (idx, role, url) => {
     if (role === 'slot-focus') {
       if (url) {
@@ -111,114 +87,29 @@ export default function HeroSection({ heroReady }) {
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
     >
-      <div
-        className="hero-mouse-glow"
-        style={{
-          transform: `translate(${mouseState.x * 180}px, ${mouseState.y * 130}px)`,
-        }}
-      />
+      <div className="hero-mouse-glow" />
 
       {/* Geometric outlines strictly behind screenshots */}
       <div className="hero-bg-decor" aria-hidden="true">
-        <div
-          className="bg-circle-outline hero-ring-lg"
-          style={{
-            transform: `translate3d(${mouseState.x * -68}px, ${mouseState.y * -48}px, 0)`,
-          }}
-        />
-        <div
-          className="bg-circle-outline bg-circle-dashed hero-ring-md"
-          style={{
-            transform: `translate3d(${mouseState.x * 78}px, ${mouseState.y * 56}px, 0)`,
-          }}
-        />
-        <div
-          className="bg-circle-outline hero-ring-sm"
-          style={{
-            transform: `translate3d(${mouseState.x * -96}px, ${mouseState.y * 64}px, 0)`,
-          }}
-        />
-        <div
-          className="bg-circle-outline hero-ring-xs"
-          style={{
-            transform: `translate3d(${mouseState.x * 110}px, ${mouseState.y * -72}px, 0)`,
-          }}
-        />
-        <div
-          className="bg-circle-outline bg-circle-dashed hero-ring-center"
-          style={{
-            transform: `translate3d(${mouseState.x * -45}px, ${mouseState.y * 38}px, 0)`,
-          }}
-        />
+        <div className="bg-circle-outline hero-ring-lg" />
+        <div className="bg-circle-outline bg-circle-dashed hero-ring-md" />
+        <div className="bg-circle-outline hero-ring-sm" />
+        <div className="bg-circle-outline hero-ring-xs" />
+        <div className="bg-circle-outline bg-circle-dashed hero-ring-center" />
 
-        <div
-          className="bg-rect-outline hero-rect-1"
-          style={{
-            transform: `rotate(-12deg) translate3d(${mouseState.x * 86}px, ${mouseState.y * -52}px, 0)`,
-          }}
-        />
-        <div
-          className="bg-rect-outline hero-rect-2"
-          style={{
-            transform: `rotate(16deg) translate3d(${mouseState.x * -82}px, ${mouseState.y * 58}px, 0)`,
-          }}
-        />
-        <div
-          className="bg-rect-outline bg-rect-dashed hero-rect-3"
-          style={{
-            transform: `rotate(8deg) translate3d(${mouseState.x * 64}px, ${mouseState.y * 48}px, 0)`,
-          }}
-        />
+        <div className="bg-rect-outline hero-rect-1" />
+        <div className="bg-rect-outline hero-rect-2" />
+        <div className="bg-rect-outline bg-rect-dashed hero-rect-3" />
 
-        <div
-          className="bg-line-across hero-line-1"
-          style={{
-            transform: `rotate(-14deg) translate3d(${mouseState.x * 54}px, ${mouseState.y * 38}px, 0)`,
-          }}
-        />
-        <div
-          className="bg-line-across hero-line-2"
-          style={{
-            transform: `rotate(10deg) translate3d(${mouseState.x * -50}px, ${mouseState.y * -36}px, 0)`,
-          }}
-        />
-        <div
-          className="bg-line-vertical hero-line-3"
-          style={{
-            transform: `translate3d(${mouseState.x * 74}px, ${mouseState.y * -24}px, 0)`,
-          }}
-        />
+        <div className="bg-line-across hero-line-1" />
+        <div className="bg-line-across hero-line-2" />
+        <div className="bg-line-vertical hero-line-3" />
 
-        <span
-          className="bg-plus hero-plus-1"
-          style={{
-            transform: `translate3d(${mouseState.x * 115}px, ${mouseState.y * 82}px, 0)`,
-          }}
-        />
-        <span
-          className="bg-plus hero-plus-2"
-          style={{
-            transform: `translate3d(${mouseState.x * -108}px, ${mouseState.y * -76}px, 0)`,
-          }}
-        />
-        <span
-          className="bg-dot hero-dot-1"
-          style={{
-            transform: `translate3d(${mouseState.x * 135}px, ${mouseState.y * -88}px, 0)`,
-          }}
-        />
-        <span
-          className="bg-dot hero-dot-2"
-          style={{
-            transform: `translate3d(${mouseState.x * -120}px, ${mouseState.y * 86}px, 0)`,
-          }}
-        />
-        <span
-          className="bg-mini-square hero-sq-1"
-          style={{
-            transform: `rotate(24deg) translate3d(${mouseState.x * 98}px, ${mouseState.y * 72}px, 0)`,
-          }}
-        />
+        <span className="bg-plus hero-plus-1" />
+        <span className="bg-plus hero-plus-2" />
+        <span className="bg-dot hero-dot-1" />
+        <span className="bg-dot hero-dot-2" />
+        <span className="bg-mini-square hero-sq-1" />
       </div>
 
       {/* Hero Copy */}
@@ -235,29 +126,17 @@ export default function HeroSection({ heroReady }) {
         </p>
       </div>
 
-      {/* Full-Width Carousel Stage so screenshots enter from LEFT edge & exit out RIGHT edge */}
+      {/* Carousel Stage */}
       <div
         className="carousel-stage stagger-item stagger-4"
         onMouseEnter={() => setIsPaused(true)}
         onMouseLeave={() => setIsPaused(false)}
       >
-        <div
-          className="hero-depth-word word-techs"
-          style={{
-            transform: `translate3d(${mouseState.x * -24}px, ${mouseState.y * -14}px, 0)`,
-          }}
-          aria-hidden="true"
-        >
+        <div className="hero-depth-word word-techs" aria-hidden="true">
           Techs
         </div>
 
-        <div
-          className="hero-depth-word word-achieved"
-          style={{
-            transform: `translate3d(${mouseState.x * 24}px, ${mouseState.y * 14}px, 0)`,
-          }}
-          aria-hidden="true"
-        >
+        <div className="hero-depth-word word-achieved" aria-hidden="true">
           Achieved
         </div>
 
@@ -272,10 +151,7 @@ export default function HeroSection({ heroReady }) {
                 className={`screenshot-slot ${role}`}
                 onClick={() => handleSlideClick(idx, role, project.url)}
               >
-                <div
-                  className="screenshot-tilt"
-                  style={getMouseTiltStyle(role)}
-                >
+                <div className="screenshot-tilt">
                   <div className="screenshot-box">
                     <img
                       src={project.src}
