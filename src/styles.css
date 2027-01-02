@@ -10,7 +10,6 @@
   --gemini-blue: #4285f4;
   --gemini-purple: #9b72cb;
   --gemini-pink: #d96570;
-  --gemini-card: rgba(30, 31, 34, 0.78);
 }
 
 *,
@@ -503,7 +502,7 @@ body {
 .hero-ready .stagger-5 { transition-delay: 0.58s; }
 
 /* =========================================================
-   5. HERO CAROUSEL (Always IN FRONT of .hero-bg-decor)
+   5. HERO CAROUSEL (Concentric Laptop Frame Corners)
    ========================================================= */
 .carousel-stage {
   position: relative;
@@ -596,12 +595,13 @@ body {
   transform: translate3d(115%, 20%, 0) scale(0.56);
 }
 
+/* Concentric laptop corners: 10px padding + 8px screen radius = 18px outer radius */
 .laptop-frame {
   position: relative;
   background: #0d111a;
   border: 2px solid rgba(255, 255, 255, 0.22);
-  border-radius: 16px 16px 6px 6px;
-  padding: 12px 10px 10px;
+  border-radius: 18px 18px 8px 8px;
+  padding: 10px;
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
 }
 
@@ -699,7 +699,7 @@ body {
 }
 
 /* =========================================================
-   6. SERVICES SECTION + self.png (SVG Icons)
+   6. SERVICES SECTION + self.png (Concentric + Soft Light)
    ========================================================= */
 .services-section {
   position: relative;
@@ -750,12 +750,15 @@ body {
   margin: 0 0 2rem;
 }
 
+/* Concentric: 12px padding + 16px inner image radius = 28px outer radius */
 .self-card {
-  background: #ffffff;
-  border-radius: 22px;
-  padding: 1rem;
+  background: radial-gradient(120% 70% at 50% 0%, rgba(0, 87, 255, 0.05) 0%, #ffffff 70%);
+  border-radius: 28px;
+  padding: 12px;
   border: 1px solid #e2e8f0;
-  box-shadow: 0 20px 45px rgba(15, 23, 42, 0.06);
+  box-shadow:
+    0 20px 45px rgba(15, 23, 42, 0.06),
+    0 0 32px rgba(0, 87, 255, 0.06);
   max-width: 360px;
 }
 
@@ -796,7 +799,7 @@ body {
 }
 
 .self-meta {
-  padding: 0.9rem 0.35rem 0.25rem;
+  padding: 0.9rem 0.55rem 0.35rem;
 }
 
 .self-meta h3 {
@@ -818,17 +821,23 @@ body {
 
 .service-card {
   height: 100%;
-  background: #ffffff;
+  background: radial-gradient(120% 75% at 50% 0%, rgba(0, 87, 255, 0.045) 0%, #ffffff 70%);
   border: 1px solid #e2e8f0;
-  border-radius: 20px;
+  border-radius: 24px;
   padding: 1.65rem;
+  box-shadow:
+    0 10px 28px rgba(15, 23, 42, 0.04),
+    0 0 24px rgba(0, 87, 255, 0.04),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
   transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
 }
 
 .service-card:hover {
   transform: translateY(-5px);
   border-color: rgba(0, 87, 255, 0.35);
-  box-shadow: 0 18px 40px rgba(0, 87, 255, 0.08);
+  box-shadow:
+    0 20px 44px rgba(0, 87, 255, 0.12),
+    0 0 34px rgba(0, 87, 255, 0.08);
 }
 
 .service-card-wide {
@@ -865,7 +874,7 @@ body {
 }
 
 /* =========================================================
-   7. THREE.JS BLURRED GLOBE + LAST TWO SECTIONS
+   7. THREE.JS BLURRED GLOBE + COMMITMENTS (Soft Light Cards)
    ========================================================= */
 .globe-sections-wrapper {
   position: relative;
@@ -909,17 +918,27 @@ body {
 
 .commitment-card {
   height: 100%;
-  background: rgba(15, 23, 42, 0.68);
+  background:
+    radial-gradient(110% 65% at 50% 0%, rgba(125, 211, 252, 0.12) 0%, transparent 70%),
+    rgba(15, 23, 42, 0.68);
   backdrop-filter: blur(16px);
-  border: 1px solid rgba(125, 211, 252, 0.22);
-  border-radius: 22px;
+  border: 1px solid rgba(125, 211, 252, 0.25);
+  border-radius: 24px;
   padding: 2rem;
-  transition: transform 0.25s ease, border-color 0.25s ease;
+  box-shadow:
+    0 14px 36px rgba(0, 0, 0, 0.35),
+    0 0 32px rgba(56, 189, 248, 0.1),
+    inset 0 1px 0 rgba(186, 230, 253, 0.2);
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
 .commitment-card:hover {
   transform: translateY(-4px);
-  border-color: rgba(125, 211, 252, 0.55);
+  border-color: rgba(125, 211, 252, 0.58);
+  box-shadow:
+    0 20px 44px rgba(0, 0, 0, 0.42),
+    0 0 42px rgba(56, 189, 248, 0.18),
+    inset 0 1px 0 rgba(186, 230, 253, 0.28);
 }
 
 .commitment-num {
@@ -945,7 +964,7 @@ body {
 }
 
 /* =========================================================
-   8. CONTACT SECTION (BLACK CARDS + ROTATING GEMINI BORDERS)
+   8. CONTACT SECTION (BLACK CARDS + SOFT LIGHT + CONCENTRIC ROTATING GEMINI BORDERS)
    ========================================================= */
 .contact-section {
   padding: 4.5rem 0 3.5rem;
@@ -986,6 +1005,7 @@ body {
   gap: 1.5rem;
 }
 
+/* Concentric Corners: 2px border padding + 22px inner radius = 24px outer radius */
 .gemini-card {
   position: relative;
   height: 100%;
@@ -993,13 +1013,16 @@ body {
   text-decoration: none;
   color: inherit;
   border-radius: 24px;
-  padding: 2px; /* Border thickness */
+  padding: 2px;
   overflow: hidden;
   background: #000000;
+  box-shadow:
+    0 0 38px -8px rgba(66, 133, 244, 0.24),
+    0 0 54px -10px rgba(155, 114, 203, 0.22),
+    0 18px 40px rgba(0, 0, 0, 0.65);
   transition: transform 0.28s ease, box-shadow 0.28s ease;
 }
 
-/* Slowly rotating Gemini-colored gradient layer behind the black card body */
 .gemini-card::before {
   content: '';
   position: absolute;
@@ -1033,16 +1056,20 @@ body {
 .gemini-card:hover {
   transform: translateY(-6px);
   box-shadow:
-    0 20px 44px rgba(66, 133, 244, 0.2),
-    0 12px 30px rgba(217, 101, 112, 0.16);
+    0 0 52px -4px rgba(66, 133, 244, 0.34),
+    0 0 68px -6px rgba(155, 114, 203, 0.3),
+    0 22px 46px rgba(217, 101, 112, 0.22);
 }
 
+/* Soft inner radial top light inside pure black card */
 .gemini-card-inner {
   position: relative;
   z-index: 1;
   height: 100%;
-  background: #000000; /* Pure black card surface */
-  border-radius: 22px;
+  background:
+    radial-gradient(120% 65% at 50% 0%, rgba(155, 114, 203, 0.14) 0%, rgba(66, 133, 244, 0.06) 40%, transparent 72%),
+    #000000;
+  border-radius: 22px; /* 24px - 2px = 22px exact concentric */
   padding: 1.9rem;
   display: flex;
   flex-direction: column;
