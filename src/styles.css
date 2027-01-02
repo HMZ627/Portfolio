@@ -823,7 +823,7 @@ body {
 }
 
 /* =========================================================
-   6. SERVICES SECTION + self.png (Blue Boundary + Hover Blue Edge Fade)
+   6. SERVICES SECTION + self.png (Blue Boundary + Shadows + Hover Blue Edge Fade)
    ========================================================= */
 .services-section {
   position: relative;
@@ -881,16 +881,18 @@ body {
   padding: 12px;
   border: 1.5px solid rgba(0, 87, 255, 0.45);
   box-shadow:
-    0 16px 38px rgba(0, 87, 255, 0.08),
-    0 0 22px rgba(0, 87, 255, 0.06);
+    0 6px 14px rgba(15, 23, 42, 0.08),
+    0 20px 40px -6px rgba(15, 23, 42, 0.15),
+    0 0 20px rgba(0, 87, 255, 0.07);
   max-width: 360px;
   transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
 }
 
 .self-card:hover {
-  transform: translateY(-5px);
+  transform: translateY(-6px);
   border-color: var(--brand-blue);
   box-shadow:
+    0 26px 52px -8px rgba(15, 23, 42, 0.2),
     0 0 34px 4px rgba(0, 87, 255, 0.24),
     0 18px 42px rgba(0, 87, 255, 0.16),
     inset 0 0 24px 2px rgba(0, 87, 255, 0.2);
@@ -971,16 +973,18 @@ body {
   border-radius: 24px;
   padding: 1.65rem;
   box-shadow:
-    0 10px 28px rgba(0, 87, 255, 0.06),
-    0 0 20px rgba(0, 87, 255, 0.05),
+    0 4px 12px rgba(15, 23, 42, 0.08),
+    0 18px 36px -6px rgba(15, 23, 42, 0.14),
+    0 0 18px rgba(0, 87, 255, 0.06),
     inset 0 1px 0 rgba(255, 255, 255, 0.95);
   transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
 }
 
 .service-card:hover {
-  transform: translateY(-5px);
+  transform: translateY(-6px);
   border-color: var(--brand-blue);
   box-shadow:
+    0 24px 48px -8px rgba(15, 23, 42, 0.2),
     0 0 34px 4px rgba(0, 87, 255, 0.24),
     0 18px 42px rgba(0, 87, 255, 0.16),
     inset 0 0 26px 2px rgba(0, 87, 255, 0.22);
